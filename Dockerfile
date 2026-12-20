@@ -4,6 +4,9 @@ WORKDIR /app
 COPY backend/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt && useradd --system --uid 10001 appuser && mkdir -p /tmp/lkl-data && chown -R appuser:appuser /tmp/lkl-data
 COPY backend/ /app/
+COPY chart_engine.py /app/chart_engine.py
+COPY rules_db.json /app/rules_db.json
+COPY de440s.bsp /app/de440s.bsp
 RUN mkdir -p /app/website
 COPY website/razorpay-test-checkout.html /app/website/razorpay-test-checkout.html
 USER appuser

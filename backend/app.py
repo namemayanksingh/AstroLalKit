@@ -6,7 +6,7 @@ from functools import wraps
 from flask import Flask,request,jsonify,session,send_file,g
 from cryptography.fernet import Fernet
 from werkzeug.security import generate_password_hash
-ROOT=Path(__file__).resolve().parents[1];DATA=Path(os.getenv('LKL_DATA_DIR',str(ROOT/'backend_private'))).resolve();REPORTS=DATA/'reports';DB=DATA/'lkl.sqlite3';DATABASE_URL=os.getenv('DATABASE_URL','');DATA.mkdir(parents=True,exist_ok=True);REPORTS.mkdir(parents=True,exist_ok=True)
+APP_DIR=Path(__file__).resolve().parent;ROOT=APP_DIR if (APP_DIR/'rules_db.json').exists() else APP_DIR.parent;DATA=Path(os.getenv('LKL_DATA_DIR',str(ROOT/'backend_private'))).resolve();REPORTS=DATA/'reports';DB=DATA/'lkl.sqlite3';DATABASE_URL=os.getenv('DATABASE_URL','');DATA.mkdir(parents=True,exist_ok=True);REPORTS.mkdir(parents=True,exist_ok=True)
 app=Flask(__name__);app.secret_key=os.getenv('LKL_SESSION_SECRET') or secrets.token_hex(32);app.config.update(SESSION_COOKIE_HTTPONLY=True,SESSION_COOKIE_SECURE=os.getenv('LKL_COOKIE_SECURE','0')=='1',SESSION_COOKIE_SAMESITE='None' if os.getenv('LKL_TEST_MODE','0')=='1' else 'Lax',PERMANENT_SESSION_LIFETIME=timedelta(days=7),MAX_CONTENT_LENGTH=64*1024)
 KEY_FILE=DATA/'local_fernet.key';DATA_KEY=os.getenv('LKL_DATA_KEY').encode() if os.getenv('LKL_DATA_KEY') else (KEY_FILE.read_bytes() if KEY_FILE.exists() else Fernet.generate_key());KEY_FILE.write_bytes(DATA_KEY) if not KEY_FILE.exists() else None;os.chmod(KEY_FILE,0o600);FERNET=Fernet(DATA_KEY);TEST_MODE=os.getenv('LKL_TEST_MODE','0')=='1';CATALOG={'mini':14900,'personal':79900,'Mini':14900,'Personalised':79900};RATE={};CHALLENGES={};OTP_TRIES={};COOLDOWN={};FIXTURE_TOKENS={};FIXTURE_TOKEN_ISSUES={}
 class PgCompat:
@@ -217,7 +217,7 @@ def free_mini():
  if v.get('consent') is not True or not p['consent']:return jsonify(error='Consented intake required'),400
  b=dec(p['birth_enc'])
  if not b.get('date') or not b.get('time'):return jsonify(error='Complete birth date/time and consent first'),400
- geo=json.loads((ROOT/'backend'/'city_coordinates_test.json').read_text(encoding='utf8'))
+ geo_path=ROOT/'backend'/'city_coordinates_test.json';geo_path=geo_path if geo_path.exists() else ROOT/'city_coordinates_test.json';geo=json.loads(geo_path.read_text(encoding='utf8'))
  key=(b['city'].strip().lower(),b['country'].strip().lower());loc=geo.get('|'.join(key))
  if not loc:return jsonify(error='Birth city is not in the reviewed coordinate list; no location is guessed.'),409
  try:

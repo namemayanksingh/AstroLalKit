@@ -3,16 +3,16 @@ import json,uuid,time
 from pathlib import Path
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
-from app import DATA,REPORTS,db,dec,audit
+from app import DATA,REPORTS,db,dec,audit,ROOT
 import sys
-sys.path.insert(0,str(DATA.parent))
+sys.path.insert(0,str(ROOT))
 from chart_engine import chart
-ROOT=DATA.parent;RULES=json.loads((ROOT/'rules_db.json').read_text(encoding='utf8'));MAP={(r['graha'],int(r['teva_house'])):r for r in RULES['rules'] if r.get('page_verified') and r.get('paid_report_eligible')}
+RULES=json.loads((ROOT/'rules_db.json').read_text(encoding='utf8'));MAP={(r['graha'],int(r['teva_house'])):r for r in RULES['rules'] if r.get('page_verified') and r.get('paid_report_eligible')}
 BODY={'Sun':'Sun','Moon':'Moon','Mercury':'Mercury','Venus':'Venus','Mars':'Mars','Jupiter':'Jupiter','Saturn':'Saturn','Rahu_mean':'Rahu','Ketu_mean':'Ketu'}
 def build_for_profile(profile_id,owner_id):
  with db() as c:p=c.execute('SELECT * FROM profiles WHERE id=? AND owner_id=? AND deleted=0',(profile_id,owner_id)).fetchone()
  if not p or not p['consent']:raise PermissionError('Consented owner/member profile required')
- b=dec(p['birth_enc']);geo=json.loads((ROOT/'backend'/'city_coordinates_test.json').read_text(encoding='utf8'))
+ b=dec(p['birth_enc']);geo_path=ROOT/'backend'/'city_coordinates_test.json';geo_path=geo_path if geo_path.exists() else ROOT/'city_coordinates_test.json';geo=json.loads(geo_path.read_text(encoding='utf8'))
  key=(b['city'].strip().lower(),b['country'].strip().lower());loc=geo.get('|'.join(key))
  if not loc:raise ValueError('City is not in approved coordinate table; fail closed. Do not geocode arbitrary free-text or infer coordinates.')
  facts=chart(b['date'],b['time'],loc['lat'],loc['lon'],loc.get('tz',5.5));matched=[]
