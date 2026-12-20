@@ -404,10 +404,11 @@ def email_provider_dispatch():
   try:
    r=report_access(g.uid,d['report_id'])
    if not r or (not r['free'] and r['status']!='paid'):return jsonify(error='Report entitlement revoked; no email sent'),403
-   token=secrets.token_urlsafe(24)
+   from itsdangerous import URLSafeTimedSerializer
+   token=URLSafeTimedSerializer(app.secret_key,salt='lkl-private-report-v1').dumps({'report':d['report_id'],'user':g.uid})
    base=os.getenv('LKL_PUBLIC_BASE_URL','').rstrip('/')
    if not base.startswith('https://'):raise RuntimeError('HTTPS public base URL required')
-   link=base+'/api/reports/'+d['report_id']+'/signed-link'
+   link=base+'/api/private-report/'+d['report_id']+'?token='+token
    msgid=send(addr,'AstroLalKit staging provider test',f'<p>Owner-approved staging test email.</p><p><a href=\"{link}\">Open test report link</a></p><p>No birth details included.</p>',f'Staging provider test email. Report link: {link}. No birth details included.')
    with db() as c:c.execute('UPDATE email_delivery SET attempts=attempts+1,status=?,provider_id=?,last_error=NULL,updated=? WHERE id=?',('sent',msgid,int(time.time()),did))
    audit(g.uid,'email_provider_test_send',did,'allowlisted-test-recipient-provider-accepted')
