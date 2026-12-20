@@ -109,7 +109,7 @@ def profile_access(uid,pid,write=False):
  if r['role']=='view' and not write:return r
  return None
 def report_access(uid,rid):
- with db() as c:r=c.execute('SELECT r.*,p.owner_id po,p.member_id pm FROM reports r JOIN profiles p ON p.id=r.profile_id WHERE r.id=? AND r.status IN (\'ready\',\'paid\')',(rid,)).fetchone()
+ with db() as c:r=c.execute('SELECT r.*,p.owner_id po,p.member_id pm FROM reports r JOIN profiles p ON p.id=r.profile_id WHERE r.id=? AND r.status IN (\'review_pending\',\'ready\',\'paid\')',(rid,)).fetchone()
  return r if r and uid in (r['owner_id'],r['po'],r['pm']) else None
 @app.after_request
 def headers(r):r.headers.update({'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','Cache-Control':'no-store','X-Frame-Options':'DENY'});return r
