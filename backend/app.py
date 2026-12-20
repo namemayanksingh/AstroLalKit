@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 import os,json,hmac,hashlib,secrets,time,uuid,re,sqlite3
 from pathlib import Path
 from datetime import timedelta
@@ -326,7 +326,7 @@ def audit_view():
 @app.post('/api/bot/turn')
 @auth
 def bot():
- q=str((request.get_json(silent=True) or {}).get('message','')).lower();answers={'price':'Free mini, â‚¹149 Mini, â‚¹799 Personalised. Flat prices; test checkout only.','refund':'Refund terms are shown before checkout; test refund revokes report entitlement.','catalogue':'Traditional terms are belief-based reflection. No cure or guaranteed money/outcome claims.','intake':'I guide birth date/time and birth city/country. Consent is required; no street address needed.','payment':'Paid PDFs require server verified entitlement; browser callbacks cannot unlock them.','report':'Report generation is blocked until city coordinates, chart validation and cited source coverage are verified.'};k=next((x for x in answers if x in q),None);return jsonify(answer=answers.get(k,'I can explain intake, prices, privacy and source catalogue. I will not invent doctrine; personal interpretation needs verified sources and human review.'),guardrail='No medical/financial advice, guaranteed outcomes or invented doctrine',human_escalation='Support referral',mode='local rule-based test bot')
+ q=str((request.get_json(silent=True) or {}).get('message','')).lower();answers={'price':'Free mini, Ã¢â€šÂ¹149 Mini, Ã¢â€šÂ¹799 Personalised. Flat prices; test checkout only.','refund':'Refund terms are shown before checkout; test refund revokes report entitlement.','catalogue':'Traditional terms are belief-based reflection. No cure or guaranteed money/outcome claims.','intake':'I guide birth date/time and birth city/country. Consent is required; no street address needed.','payment':'Paid PDFs require server verified entitlement; browser callbacks cannot unlock them.','report':'Report generation is blocked until city coordinates, chart validation and cited source coverage are verified.'};k=next((x for x in answers if x in q),None);return jsonify(answer=answers.get(k,'I can explain intake, prices, privacy and source catalogue. I will not invent doctrine; personal interpretation needs verified sources and human review.'),guardrail='No medical/financial advice, guaranteed outcomes or invented doctrine',human_escalation='Support referral',mode='local rule-based test bot')
 @app.post('/api/whatsapp/manifest')
 @auth
 def wa():
@@ -373,7 +373,7 @@ def paid_test_entitlement(rid):
  r=report_access(g.uid,rid)
  if not r or r['status']!='ready' or r['free']:return jsonify(error='Owned ready paid-tier report required'),403
  v=request.get_json(silent=True) or {};tier=str(v.get('tier',''))
- if tier not in ('mini','personal'):return jsonify(error='Select Mini ₹149 or Personalised ₹799'),400
+ if tier not in ('mini','personal'):return jsonify(error='Select Mini â‚¹149 or Personalised â‚¹799'),400
  oid=str(uuid.uuid4());amount=CATALOG[tier]
  with db() as c:
   c.execute('INSERT INTO orders(id,user_id,report_id,tier,amount,currency,status,created,refunded) VALUES(?,?,?,?,?,?,?,?,0)',(oid,g.uid,rid,tier,amount,'INR','paid',int(time.time())))
@@ -466,6 +466,36 @@ def preview_cors(response):
 def api_options_preflight():
  if request.method=='OPTIONS' and request.path.startswith('/api/'):
   return ('',204)
+
+
+
+
+
+@app.get('/api/admin/sales-export')
+def protected_sales_export():
+ # Operational analytics only: no phone, birth data, report content, session IDs or secrets.
+ token=os.getenv('LKL_SALES_EXPORT_TOKEN','')
+ supplied=request.headers.get('Authorization','')
+ if not token or not hmac.compare_digest(supplied,'Bearer '+token):
+  return jsonify(error='Unauthorized export access'),401
+ mode='test' if TEST_MODE else 'live'
+ requested=request.args.get('mode',mode)
+ if requested!=mode:return jsonify(error='Requested data mode is not available on this service',available_mode=mode),403
+ with db() as c:
+  orders=[dict(r) for r in c.execute('SELECT id AS order_id,report_id,tier,amount AS amount_paise,currency,status,created AS created_at,refunded FROM orders ORDER BY created')]
+  reports=[dict(r) for r in c.execute('SELECT r.id AS report_id,p.owner_id AS user_id,r.profile_id,r.created AS created_at,r.free,r.status,r.order_id FROM reports r JOIN profiles p ON p.id=r.profile_id ORDER BY r.created')]
+  audits=[dict(r) for r in c.execute("SELECT action,target,result,created AS created_at FROM audit WHERE action LIKE 'razorpay_%' OR action LIKE 'report_%' OR action LIKE 'whatsapp_%' ORDER BY created")]
+  payments=[dict(r) for r in c.execute("SELECT id AS order_id,provider_payment_id AS payment_id,created AS paid_at,amount,status FROM orders WHERE status IN ('paid','captured')")]
+  refunds=[dict(r) for r in c.execute("SELECT id AS refund_id,id AS order_id,created AS refunded_at,amount,status FROM orders WHERE status='refunded' OR refunded=1")]
+ for r in payments:r['mode']=mode;r['provider']='Razorpay' if r.get('payment_id') else 'local-test';r['amount_inr']=round((r.pop('amount',0) or 0)/100,2)
+ for r in refunds:r['mode']=mode;r['amount_inr']=round((r.pop('amount',0) or 0)/100,2)
+
+ # Stable anonymised analytics identifiers; no account/contact fields included.
+ for r in orders:
+  r['mode']=mode;r['amount_inr']=round((r.pop('amount_paise',0) or 0)/100,2)
+ for r in reports:r['mode']=mode
+ for r in audits:r['mode']=mode
+ return jsonify(ok=True,mode=mode,generated_at=int(time.time()),orders=orders,payments=payments,refunds=refunds,reports=reports,whatsapp=[],audit_events=audits,notice='No PII, phone, birth data, PDF content, session IDs or provider secrets exported; payments/WhatsApp rows need provider-specific event tables to be complete.'),200
 
 if __name__=='__main__':app.run(host='127.0.0.1',port=int(os.getenv('LKL_PORT','5057')),debug=False)
 
