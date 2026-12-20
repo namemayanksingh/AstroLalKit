@@ -21,6 +21,7 @@ class PgCompat:
   if sql.lstrip().upper().startswith('INSERT INTO') and 'ON CONFLICT' not in sql.upper(): sql=sql.rstrip().rstrip(';')+' ON CONFLICT DO NOTHING'
   return self.conn.execute(sql.replace('?','%s'),params)
  def executescript(self, sql):
+  sql='\n'.join(line for line in sql.splitlines() if not line.lstrip().startswith('--'))
   for statement in sql.split(';'):
    if statement.strip(): self.execute(statement)
 def db():
@@ -518,7 +519,7 @@ def protected_sales_export():
  with db() as c:
   orders=[dict(r) for r in c.execute('SELECT id AS order_id,report_id,tier,amount AS amount_paise,currency,status,created AS created_at,refunded FROM orders ORDER BY created')]
   reports=[dict(r) for r in c.execute('SELECT r.id AS report_id,p.owner_id AS user_id,r.profile_id,r.created AS created_at,r.free,r.status,r.order_id FROM reports r JOIN profiles p ON p.id=r.profile_id ORDER BY r.created')]
-  audits=[dict(r) for r in c.execute("SELECT action,target,result,created AS created_at FROM audit WHERE action LIKE 'razorpay_%' OR action LIKE 'report_%' OR action LIKE 'whatsapp_%' ORDER BY created")]
+  audits=[dict(r) for r in c.execute("SELECT action,target,result,created AS created_at FROM audit WHERE substr(action,1,8)='razorpay' OR substr(action,1,6)='report' OR substr(action,1,9)='whatsapp' ORDER BY created")]
   payments=[dict(r) for r in c.execute("SELECT id AS order_id,provider_payment_id AS payment_id,created AS paid_at,amount,status FROM orders WHERE status IN ('paid','captured')")]
   refunds=[dict(r) for r in c.execute("SELECT id AS refund_id,id AS order_id,created AS refunded_at,amount,status FROM orders WHERE status='refunded' OR refunded=1")]
  for r in payments:r['mode']=mode;r['provider']='Razorpay' if r.get('payment_id') else 'local-test';r['amount_inr']=round((r.pop('amount',0) or 0)/100,2)

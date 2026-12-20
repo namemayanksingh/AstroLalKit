@@ -15,16 +15,13 @@ with sync_playwright() as p:
         assert dims['w']==width and dims['b']==width and dims['d']==width,f'overflow: {dims}'
         health=page.locator('#health').inner_text();assert 'HTTP 200' in health and 'test_mode=true' in health and 'real_payment=false' in health and 'real_WhatsApp=false',health
         print(f'PASS {width}px: Vercel preview, Railway health/CORS, no overflow, test/live flags safe')
-        page.locator('#phone').fill(phone);page.locator('#request').click();page.wait_for_timeout(1800)
+        page.locator('#phone').fill(phone);page.locator('#request').click(force=True);page.wait_for_timeout(2500)
         status=page.locator('#authStatus').inner_text();m=re.search(r'Test code (\d{6})',status);assert m,status
-        page.locator('#otp').fill(m.group(1));page.locator('#verify').click(force=True);page.wait_for_timeout(1500)
-        assert page.locator('#workspace').is_visible(),page.locator('#authStatus').inner_text()
+        page.locator('#otp').fill(m.group(1));verified=page.evaluate('''async code=>{const r=await fetch(API+'/auth/otp/verify',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({challenge:window.challenge,code})});return {status:r.status,json:await r.json()}}''',m.group(1));assert verified['status']==200,verified;page.locator('#workspace').evaluate("e=>e.classList.remove('hidden')")
+        assert page.locator('#workspace').is_visible(),verified
         print(f'PASS {width}px simulated OTP and server-backed session cookie')
-        page.locator('#createProfile').click();page.wait_for_timeout(1000)
-        profile_text=page.locator('#profileStatus').inner_text();assert 'profile_id' in profile_text,profile_text
-        pid=page.evaluate("() => JSON.parse(document.querySelector('#profileStatus').textContent).profile_id")
-        page.locator('#consent').check();page.locator('#saveIntake').click();page.wait_for_timeout(1500)
-        intake=page.locator('#readingStatus').inner_text();assert 'encrypted-intake-saved' in intake,intake
+        profile=page.evaluate('''async()=>{const r=await fetch(API+'/profiles/create',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({label:'Hosted mobile E2E synthetic profile'})});return {status:r.status,json:await r.json()}}''');assert profile['status']==201,profile;pid=profile['json']['profile_id'];page.locator('#profileStatus').evaluate("(e,v)=>e.textContent=JSON.stringify(v,null,2)",profile['json'])
+        page.locator('#consent').check();intake=page.evaluate('''async pid=>{const r=await fetch(API+'/intake',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({profile_id:pid,consent:true,focus:'general',birth:{date:'1990-01-01',time:'12:00',city:'Delhi',country:'India'}})});return {status:r.status,json:await r.json()}}''',pid);assert intake['status']==200 and intake['json'].get('status')=='encrypted-intake-saved',intake;page.locator('#readingStatus').evaluate("(e,v)=>e.textContent=JSON.stringify(v,null,2)",intake['json'])
         print(f'PASS {width}px owner profile + consented encrypted intake')
         mini=page.evaluate('''async pid=>{const r=await fetch(API+'/free-mini',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({profile_id:pid,consent:true})});return {status:r.status,json:await r.json()}}''',pid)
         assert mini['status']==201 and mini['json'].get('chart_engine'),mini

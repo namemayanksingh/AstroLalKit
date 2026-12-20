@@ -1,4 +1,4 @@
-﻿-- AstroLalKit / Lal Kitab Lens PostgreSQL baseline. Idempotent staging migration.
+-- AstroLalKit / Lal Kitab Lens PostgreSQL baseline. Idempotent staging migration.
 -- Birth/intake payloads remain application-encrypted Fernet bytes; never store plaintext.
 CREATE TABLE IF NOT EXISTS schema_migrations (version TEXT PRIMARY KEY, applied_at BIGINT NOT NULL);
 CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, phone_hash TEXT UNIQUE, phone_enc BYTEA, created BIGINT, password_hash TEXT, pin_hash TEXT);
