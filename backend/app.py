@@ -389,7 +389,33 @@ def email_provider_dispatch():
   d=c.execute('SELECT * FROM email_delivery WHERE id=? AND owner_id=?',(did,g.uid)).fetchone()
  if not d:return jsonify(error='Delivery not found'),404
  if d['status'] not in ('queued','queued_test','retry') or d['attempts']>=5:return jsonify(error='Delivery not retryable'),409
- if TEST_MODE:return jsonify(ok=True,status='test_dispatch_accepted',external_send=False,attempt=d['attempts']+1),202
+ if TEST_MODE:
+  # Explicit real-provider test send is allowed only to a fixed owner-approved recipient allowlist.
+  # It cannot send to customer addresses and is independently disabled by default.
+  if os.getenv('LKL_TEST_EMAIL_REAL_SEND','0')!='1':return jsonify(ok=True,status='test_dispatch_accepted',external_send=False,attempt=d['attempts']+1),202
+  allow={x.strip().lower() for x in os.getenv('LKL_TEST_EMAIL_ALLOWLIST','').split(',') if x.strip()}
+  with db() as c: enc_addr=c.execute('SELECT recipient_enc FROM email_delivery WHERE id=?',(did,)).fetchone()['recipient_enc']
+  addr=FERNET.decrypt(enc_addr).decode().lower()
+  if not allow or addr not in allow:return jsonify(error='Test provider send blocked: recipient not in owner allowlist'),403
+  if os.getenv('LKL_EMAIL_PROVIDER','').lower() not in ('gmail_smtp','resend','postmark'):return jsonify(error='Test email provider not supported'),503
+  if os.getenv('LKL_EMAIL_PROVIDER','').lower()=='gmail_smtp' and (not os.getenv('LKL_GMAIL_USER') or not os.getenv('LKL_GMAIL_APP_PASSWORD')):return jsonify(error='Gmail SMTP credentials missing'),503
+  if os.getenv('LKL_EMAIL_PROVIDER','').lower() in ('resend','postmark') and (not os.getenv('LKL_EMAIL_API_KEY') or not os.getenv('LKL_EMAIL_FROM')):return jsonify(error='Email API provider credentials missing'),503
+  from email_provider import send
+  try:
+   r=report_access(g.uid,d['report_id'])
+   if not r or (not r['free'] and r['status']!='paid'):return jsonify(error='Report entitlement revoked; no email sent'),403
+   token=secrets.token_urlsafe(24)
+   base=os.getenv('LKL_PUBLIC_BASE_URL','').rstrip('/')
+   if not base.startswith('https://'):raise RuntimeError('HTTPS public base URL required')
+   link=base+'/api/reports/'+d['report_id']+'/signed-link'
+   msgid=send(addr,'AstroLalKit staging provider test',f'<p>Owner-approved staging test email.</p><p><a href=\"{link}\">Open test report link</a></p><p>No birth details included.</p>',f'Staging provider test email. Report link: {link}. No birth details included.')
+   with db() as c:c.execute('UPDATE email_delivery SET attempts=attempts+1,status=?,provider_id=?,last_error=NULL,updated=? WHERE id=?',('sent',msgid,int(time.time()),did))
+   audit(g.uid,'email_provider_test_send',did,'allowlisted-test-recipient-provider-accepted')
+   return jsonify(ok=True,status='sent',provider_message_id=msgid,external_send=True,test_only=True,attempt=d['attempts']+1),202
+  except Exception as e:
+   with db() as c:c.execute('UPDATE email_delivery SET attempts=attempts+1,status=?,last_error=?,updated=? WHERE id=?',('failed',str(e)[:300],int(time.time()),did))
+   audit(g.uid,'email_provider_test_error',did,'failed-redacted')
+   return jsonify(error='Test provider send failed',status='failed'),502
  if os.getenv('LKL_ENABLE_EMAIL_DELIVERY')!='1' or os.getenv('LKL_EMAIL_PROVIDER','resend').lower() not in ('resend','gmail_smtp') or (os.getenv('LKL_EMAIL_PROVIDER','resend').lower()=='resend' and (not os.getenv('LKL_EMAIL_API_KEY') or not os.getenv('LKL_EMAIL_FROM'))) or (os.getenv('LKL_EMAIL_PROVIDER','resend').lower()=='gmail_smtp' and (not os.getenv('LKL_GMAIL_USER') or not os.getenv('LKL_GMAIL_APP_PASSWORD'))):return jsonify(error='Email provider not configured or disabled'),503
  # Live provider dispatch: address is encrypted at rest, only transiently decrypted for this send.
  from itsdangerous import URLSafeTimedSerializer
