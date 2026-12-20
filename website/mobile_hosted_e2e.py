@@ -1,12 +1,13 @@
-"""Mobile-browser hosted E2E via Vercel preview and Railway test API. Test-only data/providers."""
-import re
+﻿"""Mobile-browser hosted E2E via Vercel preview and Railway test API. Test-only data/providers."""
+import re, secrets
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 URL='https://website-c5i6g92rl-namemayanksingh-2334.vercel.app/account-demo.html'
 API='https://astrolalkit-production.up.railway.app/api'
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True)
-    for width,phone in ((360,'9000000021'),(390,'9000000022')):
+    for width in (360,390):
+        phone='9'+str(secrets.randbelow(900000000)+100000000)
         page=browser.new_page(viewport={'width':width,'height':844},device_scale_factor=1,is_mobile=True,has_touch=True)
         page.goto(URL,wait_until='domcontentloaded');page.wait_for_timeout(700)
         assert 'Account & Reading Demo' in page.title()
@@ -34,7 +35,7 @@ with sync_playwright() as p:
         assert review['status']==200,review
         order=page.evaluate('''async rid=>{const r=await fetch(API+'/payments/test-order',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({report_id:rid,tier:'mini'})});return {status:r.status,json:await r.json()}}''',rid)
         assert order['status']==200,order
-        event={'event_id':f'mobile-{width}-captured','state':'paid','order_id':order['json']['order_id']}
+        event={'event_id':f'mobile-{width}-{secrets.token_hex(8)}-captured','state':'paid','order_id':order['json']['order_id']}
         paid=page.evaluate('''async ev=>{const raw=JSON.stringify(ev);const key=await crypto.subtle.importKey('raw',new TextEncoder().encode('local-synthetic-test-secret'),{name:'HMAC',hash:'SHA-256'},false,['sign']);const sig=Array.from(new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(raw)))).map(x=>x.toString(16).padStart(2,'0')).join('');const r=await fetch(API+'/payments/webhook-sim',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json','X-LKL-Test-Signature':sig},body:raw});return {status:r.status,json:await r.json()}}''',event)
         assert paid['status']==200,paid
         link=page.evaluate('''async rid=>{const r=await fetch(API+'/reports/'+rid+'/signed-link',{method:'POST',credentials:'include'});return {status:r.status,json:await r.json()}}''',rid)
@@ -43,7 +44,7 @@ with sync_playwright() as p:
         assert dl['status']==200 and dl['magic']=='%PDF' and dl['size']>1000,dl
         wa=page.evaluate('''async rid=>{const r=await fetch(API+'/whatsapp/manifest',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({report_id:rid,whatsapp_optin:true})});return {status:r.status,json:await r.json()}}''',rid)
         assert wa['status']==200 and wa['json']['manifest']['external_send'] is False,wa
-        refund={'event_id':f'mobile-{width}-refund','state':'refunded','order_id':order['json']['order_id']}
+        refund={'event_id':f'mobile-{width}-{secrets.token_hex(8)}-refund','state':'refunded','order_id':order['json']['order_id']}
         revoked=page.evaluate('''async ev=>{const raw=JSON.stringify(ev);const key=await crypto.subtle.importKey('raw',new TextEncoder().encode('local-synthetic-test-secret'),{name:'HMAC',hash:'SHA-256'},false,['sign']);const sig=Array.from(new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(raw)))).map(x=>x.toString(16).padStart(2,'0')).join('');const r=await fetch(API+'/payments/webhook-sim',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json','X-LKL-Test-Signature':sig},body:raw});return {status:r.status,json:await r.json()}}''',refund)
         assert revoked['status']==200,revoked
         denied=page.evaluate('''async url=>{const r=await fetch('https://astrolalkit-production.up.railway.app'+url,{credentials:'include'});return r.status}''',link['json']['url'])
@@ -54,3 +55,11 @@ with sync_playwright() as p:
         page.close()
     browser.close()
 print('MOBILE HOSTED E2E PASS 360px + 390px. No real money, OTP provider, or WhatsApp send.')
+
+
+
+
+
+
+
+

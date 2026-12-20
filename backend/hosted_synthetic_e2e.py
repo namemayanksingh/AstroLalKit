@@ -1,5 +1,5 @@
-"""Hosted Railway E2E using a synthetic profile and test-mode simulated OTP/payment only."""
-import hashlib,hmac,json,sys,urllib.request,urllib.error,http.cookiejar
+﻿"""Hosted Railway E2E using a synthetic profile and test-mode simulated OTP/payment only."""
+import hashlib,hmac,json,sys,uuid,urllib.request,urllib.error,http.cookiejar
 BASE='https://astrolalkit-production.up.railway.app'
 jar=http.cookiejar.CookieJar();opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
 def req(path,method='GET',data=None,headers=None):
@@ -30,7 +30,7 @@ draft=expect('private full report draft',201,'/api/reports/build','POST',{'profi
 rid=draft['report']['report_id']
 expect('staging review gate (unpaid)',200,f'/api/test/reports/{rid}/approve-review','POST',{})
 order=expect('test order creation',200,'/api/payments/test-order','POST',{'report_id':rid,'tier':'mini'})
-secret='local-synthetic-test-secret';event={'event_id':'hosted-e2e-captured-001','state':'paid','order_id':order['order_id']};raw=json.dumps(event).encode();sig=hmac.new(secret.encode(),raw,hashlib.sha256).hexdigest()
+secret='local-synthetic-test-secret';event={'event_id':'hosted-e2e-captured-'+uuid.uuid4().hex,'state':'paid','order_id':order['order_id']};raw=json.dumps(event).encode();sig=hmac.new(secret.encode(),raw,hashlib.sha256).hexdigest()
 expect('simulated HMAC captured webhook',200,'/api/payments/webhook-sim','POST',event,{'X-LKL-Test-Signature':sig})
 link=expect('paid signed private link',200,f'/api/reports/{rid}/signed-link','POST',{})
 st,ct,body=req(link['url'])
@@ -38,9 +38,10 @@ if st!=200 or 'application/pdf' not in ct or not body.startswith(b'%PDF'):raise 
 print(f'PASS paid PDF download: HTTP {st}, bytes={len(body)}, PDF magic valid')
 wa=expect('opt-in simulated WhatsApp manifest',200,'/api/whatsapp/manifest','POST',{'report_id':rid,'whatsapp_optin':True})
 if wa.get('manifest',{}).get('external_send') is not False:raise RuntimeError('External WhatsApp unexpectedly enabled')
-refund={'event_id':'hosted-e2e-refund-001','state':'refunded','order_id':order['order_id']};raw=json.dumps(refund).encode();sig=hmac.new(secret.encode(),raw,hashlib.sha256).hexdigest()
+refund={'event_id':'hosted-e2e-refund-'+uuid.uuid4().hex,'state':'refunded','order_id':order['order_id']};raw=json.dumps(refund).encode();sig=hmac.new(secret.encode(),raw,hashlib.sha256).hexdigest()
 expect('simulated refund/revoke webhook',200,'/api/payments/webhook-sim','POST',refund,{'X-LKL-Test-Signature':sig})
 st,ct,body=req(link['url'])
 if st!=402:raise RuntimeError(f'revoked PDF expected HTTP 402, got {st}')
 print('PASS revoked PDF download denied: HTTP 402')
 print('HOSTED SYNTHETIC E2E PASS: OTP/session, owner profile, consent intake, Skyfield free mini, source-cited private draft, test webhook paid, PDF download, opt-in WhatsApp manifest, refund revoke.')
+

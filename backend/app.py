@@ -508,7 +508,7 @@ def api_options_preflight():
 @app.get('/api/admin/sales-export')
 def protected_sales_export():
  # Operational analytics only: no phone, birth data, report content, session IDs or secrets.
- token=os.getenv('LKL_SALES_EXPORT_TOKEN','')
+ token=os.getenv('LKL_SALES_EXPORT_TOKEN_TEST','') if TEST_MODE else os.getenv('LKL_SALES_EXPORT_TOKEN','')
  supplied=request.headers.get('Authorization','')
  if not token or not hmac.compare_digest(supplied,'Bearer '+token):
   return jsonify(error='Unauthorized export access'),401
@@ -532,4 +532,5 @@ def protected_sales_export():
  return jsonify(ok=True,mode=mode,generated_at=int(time.time()),orders=orders,payments=payments,refunds=refunds,reports=reports,whatsapp=[],audit_events=audits,notice='No PII, phone, birth data, PDF content, session IDs or provider secrets exported; payments/WhatsApp rows need provider-specific event tables to be complete.'),200
 
 if __name__=='__main__':app.run(host='127.0.0.1',port=int(os.getenv('LKL_PORT','5057')),debug=False)
+
 
