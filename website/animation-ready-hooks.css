@@ -1,0 +1,15 @@
+/* Animation-ready hook layer only. NOT a final visual design. Keep hooks stable so motion can be layered later without rebuilding content or flows. */
+:root{--motion-fast:160ms;--motion-base:320ms;--motion-slow:640ms;--motion-ease:cubic-bezier(.22,.75,.25,1);--motion-distance:18px;--motion-stagger:70ms;}
+[data-motion="reveal"]{opacity:1;transform:none;transition:opacity var(--motion-base) var(--motion-ease),transform var(--motion-base) var(--motion-ease);}
+[data-motion="reveal"].is-pending{opacity:0;transform:translateY(var(--motion-distance));}
+[data-motion="reveal"].is-visible{opacity:1;transform:translateY(0);}
+[data-motion="chart-reveal"] [data-chart-layer]{opacity:1;transform:none;transition:opacity var(--motion-base) var(--motion-ease),transform var(--motion-base) var(--motion-ease);}
+[data-motion="chart-reveal"].is-pending [data-chart-layer]{opacity:0;transform:translateY(10px) scale(.985);}
+[data-motion="report-progress"] [data-report-step]{transition:opacity var(--motion-fast) ease,transform var(--motion-fast) ease;}
+[data-motion="report-progress"] [data-report-step][aria-current="step"]{opacity:1;transform:translateX(0);}
+[data-motion="payment-state"] [data-payment-state]{transition:opacity var(--motion-fast) ease,transform var(--motion-fast) ease;}
+[data-motion="button"]{transition:transform var(--motion-fast) var(--motion-ease),box-shadow var(--motion-fast) ease,background-color var(--motion-fast) ease;}
+[data-motion="button"]:hover{transform:translateY(-1px);}
+[data-motion="button"]:active{transform:translateY(0) scale(.985);}
+[data-motion="transition"]{view-transition-name:var(--view-transition-name,none);}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important;transform:none!important;}}

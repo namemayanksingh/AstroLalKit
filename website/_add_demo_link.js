@@ -1,0 +1,1 @@
+const fs=require('fs'),p='C:/Users/Mayank/Desktop/AstroLalKitab/website/index.html';let s=fs.readFileSync(p,'utf8');const old='<a href="terms.html">Terms</a>';if(!s.includes(old))throw Error('footer link not found');s=s.replace(old,old+'<a href="account-demo.html">Account & reading demo</a>');fs.writeFileSync(p,s);console.log('Footer link added');

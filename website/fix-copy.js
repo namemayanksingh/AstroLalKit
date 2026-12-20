@@ -1,0 +1,1 @@
+const fs=require('fs'),p='C:\\Users\\Mayank\\Desktop\\AstroLalKitab\\website\\premium-motion.js';let s=fs.readFileSync(p,'utf8');const key=String.fromCharCode(0xe2,0x201a,0xb9);s=s.replace("innerHTML='"+key+"<span","innerHTML='INR <span");s=s.replace("Menu "+String.fromCharCode(0x2630),"Close");fs.writeFileSync(p,s,'utf8');

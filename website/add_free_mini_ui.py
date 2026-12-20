@@ -1,0 +1,10 @@
+from pathlib import Path
+p=Path(__file__).parent/'account-demo.html'
+t=p.read_text(encoding='utf-8')
+t=t.replace('<button id="buildReport" disabled>Build private chart/report draft</button>', '<button id="freeMini" disabled>Generate free mini reading</button><button id="buildReport" disabled>Build private full report draft</button><div class="status" id="miniStatus" role="status">Free mini: chart facts + one source-cited theme; full sections remain locked.</div>')
+t=t.replace("const API=(new URLSearchParams(location.search).get('api')||'https://rate-contributor-jeffrey-ellen.trycloudflare.com').replace(/\\/$/,'')+'/api';", "const API=(new URLSearchParams(location.search).get('api')||'https://rate-contributor-jeffrey-ellen.trycloudflare.com').replace(/\\/$/,'')+'/api';")
+t=t.replace("$('buildReport').disabled=false}catch(e){show('readingStatus',e.message)}};", "$('buildReport').disabled=false;$('freeMini').disabled=false}catch(e){show('readingStatus',e.message)}};")
+needle="$('buildReport').onclick=async()=>{"
+event="""$('freeMini').onclick=async()=>{try{const j=await call('/free-mini','POST',{profile_id:profileId,consent:$('consent').checked});reportId=j.report_id;$('reportId').value=reportId;const f=j.chart_facts||{};const chart=Object.entries(f).map(([planet,p])=>planet+': '+(p.sign||'')+' '+(p.degree_in_sign||'')+'° / house '+(p.lal_kitab_teva_house||'')).join('\\n');const theme=j.one_source_cited_theme;show('miniStatus','FREE MINI — '+j.chart_engine+'\\n\\nChart facts\\n'+chart+'\\n\\n'+(theme?theme.title+'\\n'+theme.tradition_summary+'\\nReflection: '+theme.reflection+'\\nSource: '+theme.citation.edition+', printed p. '+theme.citation.printed_page+' / scan p. '+theme.citation.scan_pdf_page+'\\n'+theme.citation.url:'No eligible source-cited theme matched; no doctrine invented.')+'\\n\\nLocked: '+j.locked_sections.join(', ')+'\\n\\n'+j.disclaimer+'\\n'+j.human_review);show('readingStatus','Free mini generated privately. Report ID: '+reportId)}catch(e){show('miniStatus','Free mini unavailable: '+e.message)}};"""
+t=t.replace(needle,event+needle)
+p.write_text(t,encoding='utf-8')

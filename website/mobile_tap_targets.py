@@ -1,0 +1,2 @@
+from pathlib import Path
+p=Path(__file__).parent/'index.html';s=p.read_text(encoding='utf8');s=s.replace('</style>','button,.btn{min-height:44px}.menu-btn,.theme-btn{min-width:44px;min-height:44px}.sample-controls button{width:44px;height:44px}.btn:disabled{opacity:.65;cursor:not-allowed;transform:none;box-shadow:none}@supports not (backdrop-filter:blur(1px)){header{background:#f8f0e3f7}.kundli-frame{background:#3b1b28f0}}\n</style>',1);p.write_text(s,encoding='utf8');print('Added minimum 44px controls and solid glass fallback.')

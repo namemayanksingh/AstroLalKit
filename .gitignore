@@ -1,0 +1,51 @@
+# Secrets and environment
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+**/*secret*
+**/*credential*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+
+# Runtime/private data
+backend_private/
+private/
+data/
+reports/
+**/*.sqlite
+**/*.sqlite3
+**/*.db
+**/*.pdf
+**/*delivery_manifest*.json
+**/*intake_checkpoint*.json
+**/*report_checkpoint*.json
+
+# Python / local tooling
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Large ML/media/ephemeris artifacts (provide through managed storage or deployment setup)
+*.onnx
+*.bin
+*.bsp
+*.mp4
+*.wav
+*.zip
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Vercel
+website/.vercel/

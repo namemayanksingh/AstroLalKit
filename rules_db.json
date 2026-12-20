@@ -1,0 +1,1992 @@
+{
+  "schema_version": "0.3-primary-page-gated",
+  "source_policy": "36 page-located, paraphrased planet-in-house passages from the hosted Hindi transliteration of the 1942 Lal Kitab Tarmeem Shuda. This is source-page verification, not independent collation of the original Urdu or certification of translation accuracy. The hosted transliteration is not asserted to be public domain; do not redistribute or reproduce long passages. Obtain rights/legal review before commercial exploitation. Original Urdu scan page crosswalk added per rule; corresponding page is located, but its Urdu wording has not been independently translated and collated. Each rule text summary is based on the hosted Hindi transliteration, not a direct Urdu translation.",
+  "house_mapping_convention": {
+    "chosen": "Use the planet house number from the whole-sign natal chart counted from the sidereal ascendant; then overlay fixed Teva sign labels Aries at Teva house 1, Taurus at 2 ... Pisces at 12. Keep natal sign separate from Teva fixed sign.",
+    "rationale": "Ascendant-based house retention avoids conflating natal sign number with natal house; fixed Teva sign labels are overlaid on house positions. Source editions do not state one universally agreed computational convention, so this is disclosed/versioned rather than claimed universal.",
+    "alternative": "Sign-number-as-house convention found in some API/online implementations; excluded for this version and recorded as a known disagreement. Never mix conventions within one report.",
+    "sources": [
+      {
+        "title": "1941 Gutka fixed Teva house descriptions pp.14-27",
+        "url": "https://www.lalqitab.sarvamcreations.com/downloads/Updated-2025/LalQitab_1941_Gutka.pdf#page=19",
+        "source_status": "hosted Hindi transliteration of original 1941 volume"
+      },
+      {
+        "title": "1939 Ke Farman distinction between fixed planetary place and chart placement",
+        "url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1939.pdf#page=105",
+        "printed_page": 104,
+        "source_status": "hosted Hindi transliteration"
+      },
+      {
+        "title": "Ascendant-based modern chart guide",
+        "url": "https://www.soulyatri.com/blog/lal-kitab-software-chart-pakka-ghar-varshphal",
+        "source_status": "secondary source for convention rationale only"
+      },
+      {
+        "title": "Alternative sign-number-as-house API convention",
+        "url": "https://www.astronode.dev/guides/lal-kitab-api",
+        "source_status": "alternative secondary implementation; excluded"
+      }
+    ]
+  },
+  "rule_count": 36,
+  "rules": [
+    {
+      "rule_id": "LK1942-001",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Sun",
+      "teva_house": 1,
+      "fixed_teva_sign": "Aries",
+      "original_text_summary": "The chapter associates the first Teva position with solar leadership, vitality, integrity, service and self-generated standing; it also includes deterministic lifespan/family claims.",
+      "safe_modern_interpretation": "Reflect on purposeful leadership, honesty and helping others without expecting a guaranteed reward.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 117,
+        "pdf_page": 126,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=126",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 112,
+          "original_scan_pdf_page": 122,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=122",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-002",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Sun",
+      "teva_house": 2,
+      "fixed_teva_sign": "Taurus",
+      "original_text_summary": "The second-house passage uses grain/resources, brightness and public/family prosperity imagery, with categorical money and relationship claims.",
+      "safe_modern_interpretation": "Reflect on values, resource stewardship and how personal success can support family/community.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 118,
+        "pdf_page": 127,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=127",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 113,
+          "original_scan_pdf_page": 123,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=123",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-003",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Sun",
+      "teva_house": 5,
+      "fixed_teva_sign": "Leo",
+      "original_text_summary": "The fifth-house passage emphasises learning, discipline, generosity and a distinctive creative/leadership role; it also makes child and lifespan claims.",
+      "safe_modern_interpretation": "Reflect on creativity, learning, responsibility and the way you mentor or support others.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 120,
+        "pdf_page": 129,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=129",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 115,
+          "original_scan_pdf_page": 125,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=125",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-004",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Sun",
+      "teva_house": 10,
+      "fixed_teva_sign": "Capricorn",
+      "original_text_summary": "The tenth-house passage links the solar theme with status, public work, family authority and conditional fortune; it includes fatalistic claims.",
+      "safe_modern_interpretation": "Reflect on visibility, accountability and how you use authority at work.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 125,
+        "pdf_page": 134,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=134",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 120,
+          "original_scan_pdf_page": 130,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=130",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-005",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Moon",
+      "teva_house": 1,
+      "fixed_teva_sign": "Aries",
+      "original_text_summary": "The first-house Moon passage associates the position with emotional life, family/maternal themes, comfort and care; it includes marriage/age/lifespan predictions.",
+      "safe_modern_interpretation": "Reflect on emotional steadiness, care, family influence and what helps you feel grounded.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 134,
+        "pdf_page": 143,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=143",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 129,
+          "original_scan_pdf_page": 139,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=139",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-006",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Moon",
+      "teva_house": 5,
+      "fixed_teva_sign": "Leo",
+      "original_text_summary": "The fifth-house Moon text uses fluidity, change, water and family/creative imagery; it includes deterministic family and death claims.",
+      "safe_modern_interpretation": "Reflect on changing feelings, imagination and flexibility when plans shift.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 138,
+        "pdf_page": 147,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=147",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 133,
+          "original_scan_pdf_page": 143,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=143",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-007",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Moon",
+      "teva_house": 6,
+      "fixed_teva_sign": "Virgo",
+      "original_text_summary": "The sixth-house Moon passage frames effort, travel, routine and reciprocal consequences; it contains health and fatalistic claims.",
+      "safe_modern_interpretation": "Reflect on daily habits, service, boundaries and the difference between intention and impact.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 139,
+        "pdf_page": 148,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=148",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 134,
+          "original_scan_pdf_page": 144,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=144",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-008",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Moon",
+      "teva_house": 12,
+      "fixed_teva_sign": "Pisces",
+      "original_text_summary": "The twelfth-house Moon passage uses home, water, family and wandering imagery; it contains illness, death and family prediction claims.",
+      "safe_modern_interpretation": "Reflect on rest, privacy, emotional recovery and the limits of carrying others’ worries.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 143,
+        "pdf_page": 152,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=152",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 138,
+          "original_scan_pdf_page": 148,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=148",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-009",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Mars",
+      "teva_house": 2,
+      "fixed_teva_sign": "Taurus",
+      "original_text_summary": "The second-house Mars section uses force, resources, courage and household support imagery; it also makes wealth and relative-related claims.",
+      "safe_modern_interpretation": "Reflect on assertive communication, careful use of resources and pausing before reacting.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 165,
+        "pdf_page": 174,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=174",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 160,
+          "original_scan_pdf_page": 170,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=170",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-010",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Mars",
+      "teva_house": 5,
+      "fixed_teva_sign": "Leo",
+      "original_text_summary": "The fifth-house Mars passage associates energy with initiative, effort and creative action; it includes family and deterministic outcome claims.",
+      "safe_modern_interpretation": "Reflect on directing energy into a chosen project, sport or constructive skill.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 167,
+        "pdf_page": 176,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=176",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 162,
+          "original_scan_pdf_page": 172,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=172",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-011",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Mars",
+      "teva_house": 6,
+      "fixed_teva_sign": "Virgo",
+      "original_text_summary": "The sixth-house Mars text links action with effort, conflict and responsibility; it includes sibling, illness and remedy claims.",
+      "safe_modern_interpretation": "Reflect on handling friction directly but fairly, and building a steady problem-solving routine.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 167,
+        "pdf_page": 176,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=176",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 162,
+          "original_scan_pdf_page": 172,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=172",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-012",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Mars",
+      "teva_house": 10,
+      "fixed_teva_sign": "Capricorn",
+      "original_text_summary": "The tenth-house Mars passage uses command, courage, authority and achievement imagery; it includes wealth, health, lifespan and childbirth claims.",
+      "safe_modern_interpretation": "Reflect on ambition, decisive action and how to balance drive with collaboration.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 169,
+        "pdf_page": 178,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=178",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 164,
+          "original_scan_pdf_page": 174,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=174",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-013",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Mercury",
+      "teva_house": 1,
+      "fixed_teva_sign": "Aries",
+      "original_text_summary": "The first-house Mercury section uses speech, intellect, movement and learning imagery; it includes status, money and character assertions.",
+      "safe_modern_interpretation": "Reflect on communication, curiosity, adaptability and whether words match actions.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 189,
+        "pdf_page": 198,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=198",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 184,
+          "original_scan_pdf_page": 194,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=194",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-014",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Mercury",
+      "teva_house": 5,
+      "fixed_teva_sign": "Leo",
+      "original_text_summary": "The fifth-house Mercury passage uses learning, language, creativity and mental agility; it includes fortune and child-related claims.",
+      "safe_modern_interpretation": "Reflect on playful learning, writing, teaching and turning ideas into practice.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 193,
+        "pdf_page": 202,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=202",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 188,
+          "original_scan_pdf_page": 198,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=198",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-015",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Mercury",
+      "teva_house": 6,
+      "fixed_teva_sign": "Virgo",
+      "original_text_summary": "The sixth-house Mercury passage connects practical intelligence, work and problem-solving; it includes relationship/age and health claims.",
+      "safe_modern_interpretation": "Reflect on systems thinking, useful routines and solving small problems before they grow.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 193,
+        "pdf_page": 202,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=202",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 188,
+          "original_scan_pdf_page": 198,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=198",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-016",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Mercury",
+      "teva_house": 10,
+      "fixed_teva_sign": "Capricorn",
+      "original_text_summary": "The tenth-house Mercury section uses planning, judgement, decision-making and work imagery; it includes destiny and remedy claims.",
+      "safe_modern_interpretation": "Reflect on planning, clear communication and making decisions with evidence.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 199,
+        "pdf_page": 208,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=208",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 194,
+          "original_scan_pdf_page": 204,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=204",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-017",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Jupiter",
+      "teva_house": 2,
+      "fixed_teva_sign": "Taurus",
+      "original_text_summary": "The second-house Jupiter passage associates the house with values, knowledge, resources, hospitality and family wealth symbolism; it includes deterministic prosperity claims.",
+      "safe_modern_interpretation": "Reflect on generosity, learning, financial values and the responsibilities attached to resources.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 101,
+        "pdf_page": 110,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=110",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 96,
+          "original_scan_pdf_page": 106,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=106",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-018",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Jupiter",
+      "teva_house": 5,
+      "fixed_teva_sign": "Leo",
+      "original_text_summary": "The fifth-house Jupiter passage uses teaching, wisdom, ethics and guidance imagery; it includes fertility, wealth and lifespan predictions.",
+      "safe_modern_interpretation": "Reflect on mentoring, ethical judgement and passing useful knowledge forward.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 104,
+        "pdf_page": 113,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=113",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 99,
+          "original_scan_pdf_page": 109,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=109",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-019",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Jupiter",
+      "teva_house": 6,
+      "fixed_teva_sign": "Virgo",
+      "original_text_summary": "The sixth-house Jupiter section uses hidden/underground and service imagery and names conditional associations; it includes parent/child and fortune claims.",
+      "safe_modern_interpretation": "Reflect on humility, helping without needing credit and learning from difficult tasks.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 105,
+        "pdf_page": 114,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=114",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 100,
+          "original_scan_pdf_page": 110,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=110",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-020",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Jupiter",
+      "teva_house": 10,
+      "fixed_teva_sign": "Capricorn",
+      "original_text_summary": "The tenth-house Jupiter text links the position with vocation, duty, learning and public standing; it includes deterministic fortune and costly remedy suggestions.",
+      "safe_modern_interpretation": "Reflect on professional responsibility, long-term judgement and using expertise constructively.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 108,
+        "pdf_page": 117,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=117",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 103,
+          "original_scan_pdf_page": 113,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=113",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-021",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Venus",
+      "teva_house": 1,
+      "fixed_teva_sign": "Aries",
+      "original_text_summary": "The first-house Venus section uses affection, aesthetics, social expression and desire imagery; it includes gender, marriage and moralised claims.",
+      "safe_modern_interpretation": "Reflect on taste, connection, self-respect and the difference between affection and approval-seeking.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 148,
+        "pdf_page": 157,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=157",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 143,
+          "original_scan_pdf_page": 153,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=153",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-022",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Venus",
+      "teva_house": 5,
+      "fixed_teva_sign": "Leo",
+      "original_text_summary": "The fifth-house Venus passage uses creative pleasure, affection, soil/fire and attachment imagery; it includes marriage, child and wealth claims.",
+      "safe_modern_interpretation": "Reflect on joy, creative expression and healthy attachment to projects or people.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 152,
+        "pdf_page": 161,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=161",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 147,
+          "original_scan_pdf_page": 157,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=157",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-023",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Venus",
+      "teva_house": 6,
+      "fixed_teva_sign": "Virgo",
+      "original_text_summary": "The sixth-house Venus text uses service, refinement, relationships and sacrifice imagery; it includes health, marriage and animal-related remedy claims.",
+      "safe_modern_interpretation": "Reflect on care, fairness, cooperation and maintaining boundaries while helping.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 153,
+        "pdf_page": 162,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=162",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 148,
+          "original_scan_pdf_page": 158,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=158",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-024",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Venus",
+      "teva_house": 10,
+      "fixed_teva_sign": "Capricorn",
+      "original_text_summary": "The tenth-house Venus passage uses comfort, material quality, gardens and work-life imagery; it includes health, accident and wealth claims.",
+      "safe_modern_interpretation": "Reflect on making work humane, valuing craft and creating a balanced environment.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 157,
+        "pdf_page": 166,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=166",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 152,
+          "original_scan_pdf_page": 162,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=162",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-025",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Saturn",
+      "teva_house": 2,
+      "fixed_teva_sign": "Taurus",
+      "original_text_summary": "The second-house Saturn passage associates patience and slow effort with resources, family and household responsibility; it includes health, money and remedy claims.",
+      "safe_modern_interpretation": "Reflect on patience, long-term planning and how to make commitments sustainable.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 102,
+        "pdf_page": 111,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=111",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 97,
+          "original_scan_pdf_page": 107,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=107",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-026",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Saturn",
+      "teva_house": 5,
+      "fixed_teva_sign": "Leo",
+      "original_text_summary": "The fifth-house Saturn section uses restraint, persistence and responsibility imagery, with marriage/child and fortune assertions.",
+      "safe_modern_interpretation": "Reflect on disciplined creativity, delayed gratification and realistic expectations.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 211,
+        "pdf_page": 220,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=220",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 206,
+          "original_scan_pdf_page": 216,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=216",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-027",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Saturn",
+      "teva_house": 6,
+      "fixed_teva_sign": "Virgo",
+      "original_text_summary": "The sixth-house Saturn text frames duty, hardship, work and practical service; it includes illness and costly/animal remedy claims.",
+      "safe_modern_interpretation": "Reflect on endurance, fair workload and asking for help rather than normalising hardship.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 212,
+        "pdf_page": 221,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=221",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 207,
+          "original_scan_pdf_page": 217,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=217",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-028",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Saturn",
+      "teva_house": 12,
+      "fixed_teva_sign": "Pisces",
+      "original_text_summary": "The twelfth-house Saturn passage uses family, boundaries, private duties and protection imagery; it includes marriage, lifespan and ritual claims.",
+      "safe_modern_interpretation": "Reflect on privacy, obligations, rest and what responsibilities can be safely set down.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 218,
+        "pdf_page": 227,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=227",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 213,
+          "original_scan_pdf_page": 223,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=223",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-029",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Rahu",
+      "teva_house": 2,
+      "fixed_teva_sign": "Taurus",
+      "original_text_summary": "The second-house Rahu section uses ambition, unconventionality, family resources and smoke/uncertainty imagery; it includes wealth and family predictions.",
+      "safe_modern_interpretation": "Reflect on strong wants, persuasive stories and checking assumptions before making resource decisions.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 224,
+        "pdf_page": 233,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=233",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 219,
+          "original_scan_pdf_page": 229,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=229",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-030",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Rahu",
+      "teva_house": 5,
+      "fixed_teva_sign": "Leo",
+      "original_text_summary": "The fifth-house Rahu passage uses roof, imagination, family and uncertainty symbolism; it includes lifespan and childbirth claims.",
+      "safe_modern_interpretation": "Reflect on creative risk, uncertainty and how to avoid confusing vivid ideas with evidence.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 226,
+        "pdf_page": 235,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=235",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 221,
+          "original_scan_pdf_page": 231,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=231",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-031",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Rahu",
+      "teva_house": 6,
+      "fixed_teva_sign": "Virgo",
+      "original_text_summary": "The sixth-house Rahu text uses overcoming obstacles and unconventional effort imagery; it includes animal, fate and health claims.",
+      "safe_modern_interpretation": "Reflect on persistence, learning from conflict and choosing practical ways to address obstacles.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 226,
+        "pdf_page": 235,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=235",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 221,
+          "original_scan_pdf_page": 231,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=231",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-032",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Rahu",
+      "teva_house": 10,
+      "fixed_teva_sign": "Capricorn",
+      "original_text_summary": "The tenth-house Rahu passage uses doubt, public role, reputation and unconventionality imagery; it includes health and fatalistic claims.",
+      "safe_modern_interpretation": "Reflect on reputation, uncertainty and keeping professional decisions transparent.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 228,
+        "pdf_page": 237,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=237",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 223,
+          "original_scan_pdf_page": 233,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=233",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-033",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Ketu",
+      "teva_house": 1,
+      "fixed_teva_sign": "Aries",
+      "original_text_summary": "The first-house Ketu passage uses movement, travel, detachment and restless action imagery; it includes illness and family predictions.",
+      "safe_modern_interpretation": "Reflect on independence, direction and when rest or connection would be more helpful than withdrawal.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 237,
+        "pdf_page": 246,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=246",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 232,
+          "original_scan_pdf_page": 242,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=242",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-034",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Ketu",
+      "teva_house": 5,
+      "fixed_teva_sign": "Leo",
+      "original_text_summary": "The fifth-house Ketu text uses detachment, family/creative matters and outsider themes; it includes money and relative-related claims.",
+      "safe_modern_interpretation": "Reflect on letting go of perfection, and keeping creative work meaningful without needing applause.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 239,
+        "pdf_page": 248,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=248",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 234,
+          "original_scan_pdf_page": 244,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=244",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-035",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Ketu",
+      "teva_house": 6,
+      "fixed_teva_sign": "Virgo",
+      "original_text_summary": "The sixth-house Ketu section uses service, loyalty, carrying burdens and practical support imagery; it includes relative, poverty and fate claims.",
+      "safe_modern_interpretation": "Reflect on service with boundaries, and not taking on every problem as your own.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 235,
+        "pdf_page": 244,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=244",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 230,
+          "original_scan_pdf_page": 240,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=240",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    },
+    {
+      "rule_id": "LK1942-036",
+      "rule_type": "planet_in_teva_house",
+      "graha": "Ketu",
+      "teva_house": 10,
+      "fixed_teva_sign": "Capricorn",
+      "original_text_summary": "The tenth-house Ketu passage uses judgement, work, practical action and humility imagery; it includes adverse fate and ritual remedy claims.",
+      "safe_modern_interpretation": "Reflect on quiet competence, clear decisions and meaningful work without over-identifying with status.",
+      "prohibited_claims": [
+        "No death, lifespan, illness, disability or medical diagnosis claims",
+        "No guaranteed wealth, career, legal, marriage, fertility, childbirth or family outcomes",
+        "No curse, karmic guilt, fear, urgency, moral blame or deterministic fate language",
+        "No instruction to alter relationships, medication, finances or major life decisions based on astrology",
+        "No remedy promise or assertion that the source proves an astrological effect"
+      ],
+      "source": {
+        "work": "Lal Kitab Tarmeem Shuda (1942), attributed to Pt. Roop Chand Joshi",
+        "consulted_copy": "Page-by-page Hindi transliteration/hosted PDF by Vidyarthi Lal Kitab; original Urdu edition itself not directly collated in this pass",
+        "host": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf",
+        "printed_page": 242,
+        "pdf_page": 251,
+        "pdf_page_url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=251",
+        "source_note": "Planet-house heading and printed page checked in the hosted Hindi transliteration. Corresponding original 1942 Urdu scan page located via verified pagination crosswalk; Urdu text/translation fidelity not independently collated. Paraphrase only, no long verbatim reproduction.",
+        "original_urdu_edition_page": {
+          "work": "Lal Kitab Tarmeem Shuda (1942), original Urdu scan hosted on Internet Archive",
+          "original_printed_page": 237,
+          "original_scan_pdf_page": 247,
+          "original_scan_url": "https://archive.org/download/LalKitab1942/Lal-Kitab-1942.pdf#page=247",
+          "page_location_status": "scan page located by pagination crosswalk; printed-page number checked on sample original scan pages 112, 129 and 237; Urdu wording not independently translated/collated in this pass",
+          "crosswalk": "hosted Hindi transliteration printed page is +5 relative to the original Urdu printed page; original Archive PDF has +5 digital pages before printed page"
+        }
+      },
+      "confidence": "source-located; translation fidelity not independently certified",
+      "page_verified": true,
+      "paid_report_eligible": true,
+      "eligibility_conditions": [
+        "Only use as explicitly labelled traditional belief/reflective theme",
+        "LLM may paraphrase only this record; must not add prediction or remedies",
+        "Report must show citation internally and entertainment disclaimer externally",
+        "Do not use rule to infer any factual outcome"
+      ]
+    }
+  ],
+  "rule_unlock_status": "30+ minimum met: 36 page-located candidate rules unlocked for narrowly framed entertainment/reflection mini reports, subject to translation/rights caveat.",
+  "rin_status": {
+    "paid_report_eligible": false,
+    "status": "1952 edition page-verified nine-row Rin table located; not enabled in paid reports.",
+    "source_table_pages": {
+      "work": "Lal Kitab 1952 Part 1 original Urdu scan",
+      "printed_pages": "125-127",
+      "archive_pdf_pages": "129-131",
+      "url": "https://archive.org/download/LalKitabEdition1952Part1Of3/lal%20kitab%20edition%201952%20-%20part%201%20of%203.pdf#page=129",
+      "hosted_hindi_transliteration_pages": "125-127",
+      "url_hindi": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1952.pdf#page=132"
+    },
+    "categories_1952": [
+      "Rin Pitri",
+      "Jati Rin",
+      "Matri Rin",
+      "Stri Rin",
+      "Rishtedari Rin",
+      "Bahen ka Rin",
+      "Jati-Mata Rin",
+      "Ajanme ka Rin",
+      "Dargahi Rin"
+    ],
+    "later_variants": {
+      "PITRI": "later calculators add or alter conditions (e.g. Jupiter house 5/9/12 or Sun/Ketu house 9); 1952 table row is Jupiter houses 2/5/9/12 with Venus/Mercury/Rahu",
+      "JATI": "later “Swakrit/self-made Rin” usually uses Sun with Venus/Saturn/Rahu/Ketu house 5; 1952 table labels Sun-house5 with Venus/water as Jati Rin",
+      "RISHTEDARI": "later sources rename/broaden as Bhai Rin; 1952 page126 calls Mars 1/8 with Mercury/Ketu Rishtedari Rin",
+      "BAHEN": "later sources expand to Bahen-Beti Rin; 1952 table Mercury 3/6 with Moon",
+      "JATI_MATA": "later sources call Saturn 10/11 Sun/Moon/Mars Zalimana Rin; 1952 table calls it Jati-Mata Rin",
+      "DARGAHI": "later sources call Ketu 6 Moon/Mars Kudrati Rin; 1952 table uses Dargahi Rin"
+    },
+    "disagreement_policy": "Use the 1952 printed pp.125-127 table as the edition-specific reference record, never merge later variants into it. No Rin rules are selected for paid report; table remains cultural/source research only.",
+    "reason_excluded": "The source frames inherited sin, family blame, illness/death/childbirth/relationship and costly family remedies. This is high-risk fear-selling content; safe modern paraphrase cannot remove the harmful core without changing the doctrine. Urdu translation/editorial review required."
+  },
+  "pakka_ghar_status": {
+    "status": "Partial primary page verification; full module not activated in paid report.",
+    "primary_page_verified_partial": {
+      "Sun": 1,
+      "Moon": 4,
+      "Jupiter": 2,
+      "Mercury": 7,
+      "Saturn": 10
+    },
+    "sources": [
+      {
+        "work": "Lal Kitab Ke Arman (1940)",
+        "printed_page": 38,
+        "url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1940.pdf#page=38",
+        "page_verified_entries": [
+          "Jupiter pakka house 2",
+          "Mercury pakka house 7",
+          "Sun pakka house 1",
+          "Saturn pakka house 10"
+        ]
+      },
+      {
+        "work": "Lal Kitab Tarmeem Shuda (1942)",
+        "printed_page": 134,
+        "url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=143",
+        "page_verified_entries": [
+          "Moon pakka house 4"
+        ]
+      },
+      {
+        "work": "Lal Kitab Gutka (1941)",
+        "printed_pages": "14-30",
+        "url": "https://www.lalqitab.sarvamcreations.com/downloads/Updated-2025/LalQitab_1941_Gutka.pdf",
+        "page_verified_entries": [
+          "fixed Teva house descriptions; additional planet-house associations require full collation"
+        ]
+      }
+    ],
+    "disagreements": {
+      "Mars": "later summaries list 3/8; not verified in the selected primary pages here",
+      "Venus": "later summaries list 7; not verified in the selected primary pages here",
+      "Jupiter": "primary page supports 2; later summaries expand to 5/9/11/12; expansion excluded",
+      "Saturn": "primary page supports 10; later summaries also list 8; 8 not verified in this page set",
+      "Rahu_Ketu": "later lists differ on permanent houses and dignity; no complete primary table verified"
+    },
+    "paid_report_eligible": false,
+    "reason_excluded": "Only 5 placements page-located; no complete all-graha table and conflicting expansions. Do not use partial list to infer unverified Pakka Ghar."
+  },
+  "aspects_status": {
+    "status": "Source page located; full aspect/awake-sleeping table not transcribed/reconciled, so not applied.",
+    "source": {
+      "work": "Lal Kitab Tarmeem Shuda (1942)",
+      "printed_page": 58,
+      "pdf_page": 67,
+      "url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=67"
+    },
+    "summary": "The text describes Lal Kitab house-facing/drishti and reverse house-8 treatment; do not import Parashari aspects.",
+    "paid_report_eligible": false,
+    "reason_excluded": "Need page-by-page transcription and comparison of editions before production use."
+  },
+  "interpretation_policy": {
+    "llm_role": "phrasing only; deterministic rule selection from chart facts and rule IDs; cannot invent placements or doctrine",
+    "position_source": "Skyfield/JPL engine facts only",
+    "claims": "Entertainment and self-reflection, no guaranteed outcomes or medical, financial, legal, marriage, fertility, lifespan, death or fear claims",
+    "safe_remedies": "Separate database; only page-verified low-cost non-coercive actions; no risky/classical remedy claims until verified"
+  },
+  "rin_rule_candidates": [
+    {
+      "rule_id": "LK1952-RIN-PITRI",
+      "type": "rin_table_candidate",
+      "edition": "Lal Kitab 1952, Part 1, printed pp.125-127",
+      "rin_label_1952": "Rin Pitri",
+      "karaka_graha": "Jupiter",
+      "Teva_houses": "2,5,9,12",
+      "trigger_grahas": "Venus, Mercury, Rahu",
+      "original_text_summary": "1952 table links Jupiter with the listed Teva houses and enemy grahas; the text uses an ancestral-debt/blame frame.",
+      "safe_modern_interpretation": "NOT USED FOR INDIVIDUAL REPORTS. If discussed as cultural history only, frame as a traditional symbolic idea about family obligations and invite non-blaming reflection; never diagnose a debt or assign guilt.",
+      "prohibited_claims": [
+        "Never assert ancestors sinned, the customer is guilty, cursed, karmically indebted or morally responsible for relatives",
+        "Never predict death, illness, childbirth/fertility, marriage, family harm, poverty, wealth or legal outcomes",
+        "Never use fear, urgency, blame or a costly/risky remedy to sell a report",
+        "Never prescribe donation, paid ritual, animal action, gemstone, fire, fasting, medicine or family participation",
+        "Do not apply these indicators to a real customer until a qualified editor validates Urdu text and safety; no named Rin diagnosis in paid mini reports"
+      ],
+      "source": {
+        "original_urdu_scan": {
+          "work": "Lal Kitab 1952 Part 1, original Urdu scan",
+          "printed_page": 125,
+          "archive_pdf_page": 129,
+          "url": "https://archive.org/download/LalKitabEdition1952Part1Of3/lal%20kitab%20edition%201952%20-%20part%201%20of%203.pdf#page=129",
+          "page_location": "original scan pages 129-131 visually checked; printed labels 125-127 visible in scan"
+        },
+        "hosted_hindi_transliteration": {
+          "work": "Lal Kitab 1952, hosted Hindi transliteration",
+          "printed_page": 125,
+          "pdf_page": 132,
+          "url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1952.pdf#page=132",
+          "text_summary_basis": "translated table summary; Urdu text not independently collated"
+        }
+      },
+      "page_verified": true,
+      "source_verified_as_edition_table": true,
+      "paid_report_eligible": false,
+      "status": "page-verified candidate, excluded from paid interpretation due fear/blame/high-stakes content and translation review"
+    },
+    {
+      "rule_id": "LK1952-RIN-JATI",
+      "type": "rin_table_candidate",
+      "edition": "Lal Kitab 1952, Part 1, printed pp.125-127",
+      "rin_label_1952": "Jati Rin",
+      "karaka_graha": "Sun",
+      "Teva_houses": "5",
+      "trigger_grahas": "Venus or water",
+      "original_text_summary": "1952 table links Sun to house 5 and Venus/water condition; label differs from later “Swakrit/self-made Rin” summaries.",
+      "safe_modern_interpretation": "NOT USED FOR INDIVIDUAL REPORTS. If discussed as cultural history only, frame as a traditional symbolic idea about family obligations and invite non-blaming reflection; never diagnose a debt or assign guilt.",
+      "prohibited_claims": [
+        "Never assert ancestors sinned, the customer is guilty, cursed, karmically indebted or morally responsible for relatives",
+        "Never predict death, illness, childbirth/fertility, marriage, family harm, poverty, wealth or legal outcomes",
+        "Never use fear, urgency, blame or a costly/risky remedy to sell a report",
+        "Never prescribe donation, paid ritual, animal action, gemstone, fire, fasting, medicine or family participation",
+        "Do not apply these indicators to a real customer until a qualified editor validates Urdu text and safety; no named Rin diagnosis in paid mini reports"
+      ],
+      "source": {
+        "original_urdu_scan": {
+          "work": "Lal Kitab 1952 Part 1, original Urdu scan",
+          "printed_page": 125,
+          "archive_pdf_page": 129,
+          "url": "https://archive.org/download/LalKitabEdition1952Part1Of3/lal%20kitab%20edition%201952%20-%20part%201%20of%203.pdf#page=129",
+          "page_location": "original scan pages 129-131 visually checked; printed labels 125-127 visible in scan"
+        },
+        "hosted_hindi_transliteration": {
+          "work": "Lal Kitab 1952, hosted Hindi transliteration",
+          "printed_page": 125,
+          "pdf_page": 132,
+          "url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1952.pdf#page=132",
+          "text_summary_basis": "translated table summary; Urdu text not independently collated"
+        }
+      },
+      "page_verified": true,
+      "source_verified_as_edition_table": true,
+      "paid_report_eligible": false,
+      "status": "page-verified candidate, excluded from paid interpretation due fear/blame/high-stakes content and translation review"
+    },
+    {
+      "rule_id": "LK1952-RIN-MATRI",
+      "type": "rin_table_candidate",
+      "edition": "Lal Kitab 1952, Part 1, printed pp.125-127",
+      "rin_label_1952": "Matri Rin",
+      "karaka_graha": "Moon",
+      "Teva_houses": "4",
+      "trigger_grahas": "Ketu",
+      "original_text_summary": "1952 table links Moon to house 4 and Ketu; source frames this as maternal/family debt.",
+      "safe_modern_interpretation": "NOT USED FOR INDIVIDUAL REPORTS. If discussed as cultural history only, frame as a traditional symbolic idea about family obligations and invite non-blaming reflection; never diagnose a debt or assign guilt.",
+      "prohibited_claims": [
+        "Never assert ancestors sinned, the customer is guilty, cursed, karmically indebted or morally responsible for relatives",
+        "Never predict death, illness, childbirth/fertility, marriage, family harm, poverty, wealth or legal outcomes",
+        "Never use fear, urgency, blame or a costly/risky remedy to sell a report",
+        "Never prescribe donation, paid ritual, animal action, gemstone, fire, fasting, medicine or family participation",
+        "Do not apply these indicators to a real customer until a qualified editor validates Urdu text and safety; no named Rin diagnosis in paid mini reports"
+      ],
+      "source": {
+        "original_urdu_scan": {
+          "work": "Lal Kitab 1952 Part 1, original Urdu scan",
+          "printed_page": 125,
+          "archive_pdf_page": 129,
+          "url": "https://archive.org/download/LalKitabEdition1952Part1Of3/lal%20kitab%20edition%201952%20-%20part%201%20of%203.pdf#page=129",
+          "page_location": "original scan pages 129-131 visually checked; printed labels 125-127 visible in scan"
+        },
+        "hosted_hindi_transliteration": {
+          "work": "Lal Kitab 1952, hosted Hindi transliteration",
+          "printed_page": 125,
+          "pdf_page": 132,
+          "url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1952.pdf#page=132",
+          "text_summary_basis": "translated table summary; Urdu text not independently collated"
+        }
+      },
+      "page_verified": true,
+      "source_verified_as_edition_table": true,
+      "paid_report_eligible": false,
+      "status": "page-verified candidate, excluded from paid interpretation due fear/blame/high-stakes content and translation review"
+    },
+    {
+      "rule_id": "LK1952-RIN-STRI",
+      "type": "rin_table_candidate",
+      "edition": "Lal Kitab 1952, Part 1, printed pp.125-127",
+      "rin_label_1952": "Stri Rin",
+      "karaka_graha": "Venus",
+      "Teva_houses": "2,7",
+      "trigger_grahas": "Sun, Rahu, Moon",
+      "original_text_summary": "1952 table links Venus to houses 2/7 with the listed enemy grahas; source frames this as spouse/women-related debt.",
+      "safe_modern_interpretation": "NOT USED FOR INDIVIDUAL REPORTS. If discussed as cultural history only, frame as a traditional symbolic idea about family obligations and invite non-blaming reflection; never diagnose a debt or assign guilt.",
+      "prohibited_claims": [
+        "Never assert ancestors sinned, the customer is guilty, cursed, karmically indebted or morally responsible for relatives",
+        "Never predict death, illness, childbirth/fertility, marriage, family harm, poverty, wealth or legal outcomes",
+        "Never use fear, urgency, blame or a costly/risky remedy to sell a report",
+        "Never prescribe donation, paid ritual, animal action, gemstone, fire, fasting, medicine or family participation",
+        "Do not apply these indicators to a real customer until a qualified editor validates Urdu text and safety; no named Rin diagnosis in paid mini reports"
+      ],
+      "source": {
+        "original_urdu_scan": {
+          "work": "Lal Kitab 1952 Part 1, original Urdu scan",
+          "printed_page": 126,
+          "archive_pdf_page": 130,
+          "url": "https://archive.org/download/LalKitabEdition1952Part1Of3/lal%20kitab%20edition%201952%20-%20part%201%20of%203.pdf#page=130",
+          "page_location": "original scan pages 129-131 visually checked; printed labels 125-127 visible in scan"
+        },
+        "hosted_hindi_transliteration": {
+          "work": "Lal Kitab 1952, hosted Hindi transliteration",
+          "printed_page": 126,
+          "pdf_page": 133,
+          "url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1952.pdf#page=133",
+          "text_summary_basis": "translated table summary; Urdu text not independently collated"
+        }
+      },
+      "page_verified": true,
+      "source_verified_as_edition_table": true,
+      "paid_report_eligible": false,
+      "status": "page-verified candidate, excluded from paid interpretation due fear/blame/high-stakes content and translation review"
+    },
+    {
+      "rule_id": "LK1952-RIN-RISHTEDARI",
+      "type": "rin_table_candidate",
+      "edition": "Lal Kitab 1952, Part 1, printed pp.125-127",
+      "rin_label_1952": "Rishtedari Rin",
+      "karaka_graha": "Mars",
+      "Teva_houses": "1,8",
+      "trigger_grahas": "Mercury, Ketu",
+      "original_text_summary": "1952 table links Mars to houses 1/8 with Mercury/Ketu; later sources may rename or broaden this as Bhai Rin.",
+      "safe_modern_interpretation": "NOT USED FOR INDIVIDUAL REPORTS. If discussed as cultural history only, frame as a traditional symbolic idea about family obligations and invite non-blaming reflection; never diagnose a debt or assign guilt.",
+      "prohibited_claims": [
+        "Never assert ancestors sinned, the customer is guilty, cursed, karmically indebted or morally responsible for relatives",
+        "Never predict death, illness, childbirth/fertility, marriage, family harm, poverty, wealth or legal outcomes",
+        "Never use fear, urgency, blame or a costly/risky remedy to sell a report",
+        "Never prescribe donation, paid ritual, animal action, gemstone, fire, fasting, medicine or family participation",
+        "Do not apply these indicators to a real customer until a qualified editor validates Urdu text and safety; no named Rin diagnosis in paid mini reports"
+      ],
+      "source": {
+        "original_urdu_scan": {
+          "work": "Lal Kitab 1952 Part 1, original Urdu scan",
+          "printed_page": 126,
+          "archive_pdf_page": 130,
+          "url": "https://archive.org/download/LalKitabEdition1952Part1Of3/lal%20kitab%20edition%201952%20-%20part%201%20of%203.pdf#page=130",
+          "page_location": "original scan pages 129-131 visually checked; printed labels 125-127 visible in scan"
+        },
+        "hosted_hindi_transliteration": {
+          "work": "Lal Kitab 1952, hosted Hindi transliteration",
+          "printed_page": 126,
+          "pdf_page": 133,
+          "url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1952.pdf#page=133",
+          "text_summary_basis": "translated table summary; Urdu text not independently collated"
+        }
+      },
+      "page_verified": true,
+      "source_verified_as_edition_table": true,
+      "paid_report_eligible": false,
+      "status": "page-verified candidate, excluded from paid interpretation due fear/blame/high-stakes content and translation review"
+    },
+    {
+      "rule_id": "LK1952-RIN-BAHEN",
+      "type": "rin_table_candidate",
+      "edition": "Lal Kitab 1952, Part 1, printed pp.125-127",
+      "rin_label_1952": "Bahen ka Rin",
+      "karaka_graha": "Mercury",
+      "Teva_houses": "3,6",
+      "trigger_grahas": "Moon",
+      "original_text_summary": "1952 table links Mercury to houses 3/6 with Moon; later sources often expand the label to Bahen-Beti Rin.",
+      "safe_modern_interpretation": "NOT USED FOR INDIVIDUAL REPORTS. If discussed as cultural history only, frame as a traditional symbolic idea about family obligations and invite non-blaming reflection; never diagnose a debt or assign guilt.",
+      "prohibited_claims": [
+        "Never assert ancestors sinned, the customer is guilty, cursed, karmically indebted or morally responsible for relatives",
+        "Never predict death, illness, childbirth/fertility, marriage, family harm, poverty, wealth or legal outcomes",
+        "Never use fear, urgency, blame or a costly/risky remedy to sell a report",
+        "Never prescribe donation, paid ritual, animal action, gemstone, fire, fasting, medicine or family participation",
+        "Do not apply these indicators to a real customer until a qualified editor validates Urdu text and safety; no named Rin diagnosis in paid mini reports"
+      ],
+      "source": {
+        "original_urdu_scan": {
+          "work": "Lal Kitab 1952 Part 1, original Urdu scan",
+          "printed_page": 126,
+          "archive_pdf_page": 130,
+          "url": "https://archive.org/download/LalKitabEdition1952Part1Of3/lal%20kitab%20edition%201952%20-%20part%201%20of%203.pdf#page=130",
+          "page_location": "original scan pages 129-131 visually checked; printed labels 125-127 visible in scan"
+        },
+        "hosted_hindi_transliteration": {
+          "work": "Lal Kitab 1952, hosted Hindi transliteration",
+          "printed_page": 126,
+          "pdf_page": 133,
+          "url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1952.pdf#page=133",
+          "text_summary_basis": "translated table summary; Urdu text not independently collated"
+        }
+      },
+      "page_verified": true,
+      "source_verified_as_edition_table": true,
+      "paid_report_eligible": false,
+      "status": "page-verified candidate, excluded from paid interpretation due fear/blame/high-stakes content and translation review"
+    },
+    {
+      "rule_id": "LK1952-RIN-JATI_MATA",
+      "type": "rin_table_candidate",
+      "edition": "Lal Kitab 1952, Part 1, printed pp.125-127",
+      "rin_label_1952": "Jati-Mata Rin",
+      "karaka_graha": "Saturn",
+      "Teva_houses": "10,11",
+      "trigger_grahas": "Sun, Moon, Mars",
+      "original_text_summary": "1952 table links Saturn to houses 10/11 with Sun/Moon/Mars; later sources may label this Zalimana Rin.",
+      "safe_modern_interpretation": "NOT USED FOR INDIVIDUAL REPORTS. If discussed as cultural history only, frame as a traditional symbolic idea about family obligations and invite non-blaming reflection; never diagnose a debt or assign guilt.",
+      "prohibited_claims": [
+        "Never assert ancestors sinned, the customer is guilty, cursed, karmically indebted or morally responsible for relatives",
+        "Never predict death, illness, childbirth/fertility, marriage, family harm, poverty, wealth or legal outcomes",
+        "Never use fear, urgency, blame or a costly/risky remedy to sell a report",
+        "Never prescribe donation, paid ritual, animal action, gemstone, fire, fasting, medicine or family participation",
+        "Do not apply these indicators to a real customer until a qualified editor validates Urdu text and safety; no named Rin diagnosis in paid mini reports"
+      ],
+      "source": {
+        "original_urdu_scan": {
+          "work": "Lal Kitab 1952 Part 1, original Urdu scan",
+          "printed_page": 127,
+          "archive_pdf_page": 131,
+          "url": "https://archive.org/download/LalKitabEdition1952Part1Of3/lal%20kitab%20edition%201952%20-%20part%201%20of%203.pdf#page=131",
+          "page_location": "original scan pages 129-131 visually checked; printed labels 125-127 visible in scan"
+        },
+        "hosted_hindi_transliteration": {
+          "work": "Lal Kitab 1952, hosted Hindi transliteration",
+          "printed_page": 127,
+          "pdf_page": 134,
+          "url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1952.pdf#page=134",
+          "text_summary_basis": "translated table summary; Urdu text not independently collated"
+        }
+      },
+      "page_verified": true,
+      "source_verified_as_edition_table": true,
+      "paid_report_eligible": false,
+      "status": "page-verified candidate, excluded from paid interpretation due fear/blame/high-stakes content and translation review"
+    },
+    {
+      "rule_id": "LK1952-RIN-AJANME",
+      "type": "rin_table_candidate",
+      "edition": "Lal Kitab 1952, Part 1, printed pp.125-127",
+      "rin_label_1952": "Ajanme ka Rin",
+      "karaka_graha": "Rahu",
+      "Teva_houses": "12",
+      "trigger_grahas": "Sun, Venus, Mars",
+      "original_text_summary": "1952 table links Rahu to house 12 with Sun/Venus/Mars; source frames this around unborn/child/family harm, prohibited in paid reports.",
+      "safe_modern_interpretation": "NOT USED FOR INDIVIDUAL REPORTS. If discussed as cultural history only, frame as a traditional symbolic idea about family obligations and invite non-blaming reflection; never diagnose a debt or assign guilt.",
+      "prohibited_claims": [
+        "Never assert ancestors sinned, the customer is guilty, cursed, karmically indebted or morally responsible for relatives",
+        "Never predict death, illness, childbirth/fertility, marriage, family harm, poverty, wealth or legal outcomes",
+        "Never use fear, urgency, blame or a costly/risky remedy to sell a report",
+        "Never prescribe donation, paid ritual, animal action, gemstone, fire, fasting, medicine or family participation",
+        "Do not apply these indicators to a real customer until a qualified editor validates Urdu text and safety; no named Rin diagnosis in paid mini reports"
+      ],
+      "source": {
+        "original_urdu_scan": {
+          "work": "Lal Kitab 1952 Part 1, original Urdu scan",
+          "printed_page": 127,
+          "archive_pdf_page": 131,
+          "url": "https://archive.org/download/LalKitabEdition1952Part1Of3/lal%20kitab%20edition%201952%20-%20part%201%20of%203.pdf#page=131",
+          "page_location": "original scan pages 129-131 visually checked; printed labels 125-127 visible in scan"
+        },
+        "hosted_hindi_transliteration": {
+          "work": "Lal Kitab 1952, hosted Hindi transliteration",
+          "printed_page": 127,
+          "pdf_page": 134,
+          "url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1952.pdf#page=134",
+          "text_summary_basis": "translated table summary; Urdu text not independently collated"
+        }
+      },
+      "page_verified": true,
+      "source_verified_as_edition_table": true,
+      "paid_report_eligible": false,
+      "status": "page-verified candidate, excluded from paid interpretation due fear/blame/high-stakes content and translation review"
+    },
+    {
+      "rule_id": "LK1952-RIN-DARGAHI",
+      "type": "rin_table_candidate",
+      "edition": "Lal Kitab 1952, Part 1, printed pp.125-127",
+      "rin_label_1952": "Dargahi Rin",
+      "karaka_graha": "Ketu",
+      "Teva_houses": "6",
+      "trigger_grahas": "Moon, Mars",
+      "original_text_summary": "1952 table links Ketu to house 6 with Moon/Mars; later sources often rename this Kudrati Rin and add animal/nature framing.",
+      "safe_modern_interpretation": "NOT USED FOR INDIVIDUAL REPORTS. If discussed as cultural history only, frame as a traditional symbolic idea about family obligations and invite non-blaming reflection; never diagnose a debt or assign guilt.",
+      "prohibited_claims": [
+        "Never assert ancestors sinned, the customer is guilty, cursed, karmically indebted or morally responsible for relatives",
+        "Never predict death, illness, childbirth/fertility, marriage, family harm, poverty, wealth or legal outcomes",
+        "Never use fear, urgency, blame or a costly/risky remedy to sell a report",
+        "Never prescribe donation, paid ritual, animal action, gemstone, fire, fasting, medicine or family participation",
+        "Do not apply these indicators to a real customer until a qualified editor validates Urdu text and safety; no named Rin diagnosis in paid mini reports"
+      ],
+      "source": {
+        "original_urdu_scan": {
+          "work": "Lal Kitab 1952 Part 1, original Urdu scan",
+          "printed_page": 127,
+          "archive_pdf_page": 131,
+          "url": "https://archive.org/download/LalKitabEdition1952Part1Of3/lal%20kitab%20edition%201952%20-%20part%201%20of%203.pdf#page=131",
+          "page_location": "original scan pages 129-131 visually checked; printed labels 125-127 visible in scan"
+        },
+        "hosted_hindi_transliteration": {
+          "work": "Lal Kitab 1952, hosted Hindi transliteration",
+          "printed_page": 127,
+          "pdf_page": 134,
+          "url": "https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1952.pdf#page=134",
+          "text_summary_basis": "translated table summary; Urdu text not independently collated"
+        }
+      },
+      "page_verified": true,
+      "source_verified_as_edition_table": true,
+      "paid_report_eligible": false,
+      "status": "page-verified candidate, excluded from paid interpretation due fear/blame/high-stakes content and translation review"
+    }
+  ],
+  "rin_rule_count_page_verified": 9
+}

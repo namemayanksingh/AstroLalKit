@@ -1,0 +1,5 @@
+{
+  "delhi|india": {"lat":28.6139,"lon":77.2090,"tz":5.5,"source":"Synthetic test coordinate fixture; validate city disambiguation and timezone before production"},
+  "noida|india": {"lat":28.5355,"lon":77.3910,"tz":5.5,"source":"Synthetic test coordinate fixture; validate city disambiguation and timezone before production"},
+  "gurugram|india": {"lat":28.4595,"lon":77.0266,"tz":5.5,"source":"Synthetic test coordinate fixture; validate city disambiguation and timezone before production"}
+}

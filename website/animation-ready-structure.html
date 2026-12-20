@@ -1,0 +1,9 @@
+<!-- Prototype structure and stable animation hooks. Not final visual design; hold style/animation decisions until Mayank's saved design reels arrive. -->
+<main id="lal-kitab-lens" data-motion="transition">
+  <section id="hero" data-motion="reveal" data-scene="hero"><div data-hero-copy></div><div data-hero-art data-animation-slot="hero-motion"></div><a data-motion="button" href="#intake">Start with a sample</a></section>
+  <section id="chart-explainer" data-motion="chart-reveal" data-scene="chart"><div data-chart-layer="base-grid"></div><div data-chart-layer="houses"></div><div data-chart-layer="placements"></div><div data-chart-layer="labels"></div><div data-animation-slot="chart-reveal"></div></section>
+  <section id="report-flow" data-motion="report-progress" data-scene="report"><ol><li data-report-step="intake">Intake + consent</li><li data-report-step="calculation">Chart calculation</li><li data-report-step="sources">Source-cited themes</li><li data-report-step="review">Human review</li><li data-report-step="delivery">Private report delivery</li></ol><div data-animation-slot="report-generation"></div></section>
+  <section id="payment" data-motion="payment-state" data-scene="payment"><div data-payment-state="summary"></div><div data-payment-state="pending"></div><div data-payment-state="success"></div><div data-payment-state="failure"></div><div data-animation-slot="payment-state"></div></section>
+  <section id="controls" data-scene="actions"><button data-motion="button" data-action="primary"></button><button data-motion="button" data-action="secondary"></button><div data-animation-slot="micro-interactions"></div></section>
+  <div data-animation-slot="page-transitions" aria-hidden="true"></div>
+</main>

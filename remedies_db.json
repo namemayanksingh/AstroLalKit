@@ -1,0 +1,17 @@
+{
+  "schema_version":"0.3-page-gated-safe-remedies",
+  "status":"One source-located low-cost, non-monetary ethical practice is eligible as an optional reflection action. No classical ritual or outcome remedy is unlocked.",
+  "source_policy":"The 1942 hosted Hindi transliteration is page-located, not independently collated with the original Urdu. Use short paraphrases only. Paid use requires rights review; source pages are not assumed public domain.",
+  "eligible_remedies":[
+    {"id":"LK-SAFE-1942-117-01","type":"nonmonetary_service_reflection","source":{"work":"Lal Kitab Tarmeem Shuda (1942), hosted Hindi transliteration","printed_page":117,"pdf_page":126,"url":"https://www.lalqitab.com/downloads/Updated-2025/LalQitab_1942.pdf#page=126"},"source_summary":"The Sun-in-house-1 passage mentions generosity, service and helping others as part of its traditional description; it also includes charity/donation and deterministic outcome claims, which are not carried forward.","safe_practice":"If it feels meaningful, do one small voluntary act of practical help or service this week without spending money, pressuring anyone or expecting an astrological result.","cost":"₹0; time only, optional","safety":"Low-risk, non-coercive, no animals, fire, fasting, substances, money, medical/relationship action or ritual","classical_remedy_claim":false,"display":"Optional modern reflection inspired by a page-located traditional theme; not a proven upay.","paid_report_eligible":true,"guaranteed_outcome":false}
+  ],
+  "excluded_remedies":[
+    {"category":"gemstones/metals/precious objects","status":"excluded","reason":"Cost, possible financial pressure and inconsistent source recommendations; no prescription."},
+    {"category":"cash donations, costly charity, paid puja/ritual, offerings to institutions","status":"excluded","reason":"Financial cost and possible coercion/fear-selling; no paid remedy recommendation."},
+    {"category":"animal feeding, animal keeping or animal-based remedy","status":"excluded","reason":"Animal welfare, safety, hygiene and practical risks; no prescription."},
+    {"category":"fire, fasting, alcohol, food restriction, medicine, health cure","status":"excluded","reason":"Safety and medical risk; no prescription."},
+    {"category":"marriage, fertility, childbirth, lifespan, death or family harm remedies","status":"excluded","reason":"High-stakes/fear claims and potential harm; no advice or prediction."},
+    {"category":"classical remedies without exact page, edition and safety check","status":"excluded","reason":"No source-gated prescription; research only."}
+  ],
+  "primary_source_note":"The 1942 pages include costly, ritual, animal-related and fear/deterministic material. Only a non-monetary helpful-service idea was paraphrased into an optional reflection practice; the text does not prove any result. No classical upay is marketed as effective."
+}

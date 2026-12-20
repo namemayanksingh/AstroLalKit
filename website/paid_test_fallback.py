@@ -1,0 +1,6 @@
+from pathlib import Path
+p=Path(__file__).parent/'account-demo.html'
+t=p.read_text(encoding='utf-8')
+t=t.replace('id="approveTest" disabled>Test-only review gate','id="approveTest" disabled>Stage review gate (test only)')
+t=t.replace("$('approveTest').onclick=async()=>{try{const j=await call('/test/reports/'+encodeURIComponent($('reportId').value)+'/approve-review','POST',{});show('paymentStatus',j);$('payTest').disabled=false}catch(e){show('paymentStatus','Test review failed: '+e.message)}};", "$('approveTest').onclick=async()=>{try{const j=await call('/test/reports/'+encodeURIComponent($('reportId').value)+'/approve-review','POST',{});show('paymentStatus',j);$('payTest').disabled=false}catch(e){try{const j=await call('/reports/'+encodeURIComponent($('reportId').value)+'/paid-test-entitlement','POST',{tier:$('payTier').value});show('paymentStatus',j);const l=await call('/reports/'+encodeURIComponent(j.report_id)+'/signed-link','POST',{});const url=API.replace(/\\/api$/,'')+l.url;const a=document.createElement('a');a.href=url;a.textContent='Download private PDF (signed, 15 min)';a.className='btn';$('paymentStatus').appendChild(document.createElement('br'));$('paymentStatus').appendChild(a);$('queueWa').disabled=false}catch(e2){show('paymentStatus','Staging entitlement failed: '+e2.message)}}};")
+p.write_text(t,encoding='utf-8')

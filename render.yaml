@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: lal-kitab-lens-staging
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: lkl-private-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: LKL_TEST_MODE
+        value: "1"
+      - key: LKL_COOKIE_SECURE
+        value: "1"
+      - key: LKL_DATA_DIR
+        value: /var/data
+      - key: LKL_SESSION_SECRET
+        generateValue: true
+      - key: LKL_DATA_KEY
+        sync: false
+      - key: LKL_ALLOWED_ORIGINS
+        value: https://website-r9vdfbcns-namemayanksingh-2334.vercel.app,https://website-puce-gamma-74.vercel.app
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false

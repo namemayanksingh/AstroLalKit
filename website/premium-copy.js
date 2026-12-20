@@ -1,0 +1,11 @@
+document.addEventListener('DOMContentLoaded',()=>{const $=s=>document.querySelector(s);const set=(s,t)=>{const e=$(s);if(e)e.textContent=t};
+set('.brand-mark','ल');set('#menuBtn','☰');set('#themeBtn','◐');set('.nav-actions .btn','Free mini');
+set('.hero-copy>p','Explore Lal Kitab symbolism in clear, grounded language—with source-cited themes, context and thoughtful reflection prompts.');
+set('.hero-ctas .btn.gold','Begin with a free mini reading  ↗');set('.hero-ctas .btn.secondary','Explore a sample report');
+set('.hero-note','Lal Kitab-inspired  •  Source-cited  •  Human-reviewed');
+set('.art-caption span:first-child','12 houses  •  symbolic chart');set('.art-caption span:last-child','Teva chart · symbolic example');
+set('.trust-item:nth-child(1)','⌖  Chart facts calculated consistently');set('.trust-item:nth-child(2)','✧  Source-cited traditional themes');set('.trust-item:nth-child(3)','◉  Human review before paid delivery');
+set('#prevSample','←');set('#nextSample','→');
+set('.footer-inner p','Tradition • Reflection • Learning');
+document.querySelectorAll('.nav-links a').forEach(e=>{if(e.textContent.includes('Sample'))e.textContent='Sample report';if(e.textContent.includes('Pricing'))e.textContent='Pricing'});
+});
