@@ -18,7 +18,7 @@ def expect(name,code,path,method='GET',data=None,headers=None):
 health=expect('health test-mode',200,'/api/health')
 if not health.get('test_mode'):raise RuntimeError('Refusing to run against non-test deployment')
 # Reserved synthetic test account; no personal birth information or external SMS.
-otp=expect('simulated OTP request',200,'/api/auth/otp/request','POST',{'phone':'9000000001'})
+otp=expect('simulated OTP request',200,'/api/auth/otp/request','POST',{'phone':'9000000002'})
 if not otp.get('test_code') or otp.get('channel')!='SIMULATED_ONLY':raise RuntimeError('Test OTP not safely exposed/simulated')
 expect('OTP verification/session',200,'/api/auth/otp/verify','POST',{'challenge':otp['challenge'],'code':otp['test_code']})
 profile=expect('owner profile create',201,'/api/profiles/create','POST',{'label':'Synthetic hosted QA'})
@@ -30,7 +30,7 @@ draft=expect('private full report draft',201,'/api/reports/build','POST',{'profi
 rid=draft['report']['report_id']
 expect('staging review gate (unpaid)',200,f'/api/test/reports/{rid}/approve-review','POST',{})
 order=expect('test order creation',200,'/api/payments/test-order','POST',{'report_id':rid,'tier':'mini'})
-secret='local-synthetic-test-secret';event={'event_id':'hosted-e2e-captured-001','state':'paid','order_id':order['order_id']};raw=json.dumps(event,separators=(',',':')).encode();sig=hmac.new(secret.encode(),raw,hashlib.sha256).hexdigest()
+secret='local-synthetic-test-secret';event={'event_id':'hosted-e2e-captured-001','state':'paid','order_id':order['order_id']};raw=json.dumps(event).encode();sig=hmac.new(secret.encode(),raw,hashlib.sha256).hexdigest()
 expect('simulated HMAC captured webhook',200,'/api/payments/webhook-sim','POST',event,{'X-LKL-Test-Signature':sig})
 link=expect('paid signed private link',200,f'/api/reports/{rid}/signed-link','POST',{})
 st,ct,body=req(link['url'])
@@ -38,7 +38,7 @@ if st!=200 or 'application/pdf' not in ct or not body.startswith(b'%PDF'):raise 
 print(f'PASS paid PDF download: HTTP {st}, bytes={len(body)}, PDF magic valid')
 wa=expect('opt-in simulated WhatsApp manifest',200,'/api/whatsapp/manifest','POST',{'report_id':rid,'whatsapp_optin':True})
 if wa.get('manifest',{}).get('external_send') is not False:raise RuntimeError('External WhatsApp unexpectedly enabled')
-refund={'event_id':'hosted-e2e-refund-001','state':'refunded','order_id':order['order_id']};raw=json.dumps(refund,separators=(',',':')).encode();sig=hmac.new(secret.encode(),raw,hashlib.sha256).hexdigest()
+refund={'event_id':'hosted-e2e-refund-001','state':'refunded','order_id':order['order_id']};raw=json.dumps(refund).encode();sig=hmac.new(secret.encode(),raw,hashlib.sha256).hexdigest()
 expect('simulated refund/revoke webhook',200,'/api/payments/webhook-sim','POST',refund,{'X-LKL-Test-Signature':sig})
 st,ct,body=req(link['url'])
 if st!=402:raise RuntimeError(f'revoked PDF expected HTTP 402, got {st}')
