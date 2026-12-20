@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 import os,json,hmac,hashlib,secrets,time,uuid,re,sqlite3
 from pathlib import Path
 from datetime import timedelta
@@ -7,7 +7,9 @@ from flask import Flask,request,jsonify,session,send_file,g
 from cryptography.fernet import Fernet
 from werkzeug.security import generate_password_hash
 APP_DIR=Path(__file__).resolve().parent;ROOT=APP_DIR if (APP_DIR/'rules_db.json').exists() else APP_DIR.parent;DATA=Path(os.getenv('LKL_DATA_DIR',str(ROOT/'backend_private'))).resolve();REPORTS=DATA/'reports';DB=DATA/'lkl.sqlite3';DATABASE_URL=os.getenv('DATABASE_URL','');DATA.mkdir(parents=True,exist_ok=True);REPORTS.mkdir(parents=True,exist_ok=True)
-app=Flask(__name__);app.secret_key=os.getenv('LKL_SESSION_SECRET') or secrets.token_hex(32);app.config.update(SESSION_COOKIE_HTTPONLY=True,SESSION_COOKIE_SECURE=os.getenv('LKL_COOKIE_SECURE','0')=='1',SESSION_COOKIE_SAMESITE='None' if os.getenv('LKL_TEST_MODE','0')=='1' else 'Lax',PERMANENT_SESSION_LIFETIME=timedelta(days=7),MAX_CONTENT_LENGTH=64*1024)
+TEST_MODE=os.getenv('LKL_TEST_MODE','0')=='1'
+if not TEST_MODE and (not os.getenv('LKL_SESSION_SECRET') or not os.getenv('LKL_DATA_KEY') or os.getenv('LKL_COOKIE_SECURE')!='1' or not os.getenv('LKL_ALLOWED_ORIGINS')): raise RuntimeError('Production fail-closed: session/data keys, secure cookie and allowed origins are required')
+app=Flask(__name__);app.secret_key=os.getenv('LKL_SESSION_SECRET') or secrets.token_hex(32);app.config.update(SESSION_COOKIE_HTTPONLY=True,SESSION_COOKIE_SECURE=os.getenv('LKL_COOKIE_SECURE','0')=='1',SESSION_COOKIE_SAMESITE='None' if TEST_MODE else 'Lax',PERMANENT_SESSION_LIFETIME=timedelta(days=7),MAX_CONTENT_LENGTH=64*1024)
 KEY_FILE=DATA/'local_fernet.key';DATA_KEY=os.getenv('LKL_DATA_KEY').encode() if os.getenv('LKL_DATA_KEY') else (KEY_FILE.read_bytes() if KEY_FILE.exists() else Fernet.generate_key());KEY_FILE.write_bytes(DATA_KEY) if not KEY_FILE.exists() else None;os.chmod(KEY_FILE,0o600);FERNET=Fernet(DATA_KEY);TEST_MODE=os.getenv('LKL_TEST_MODE','0')=='1';CATALOG={'mini':14900,'personal':79900,'Mini':14900,'Personalised':79900};RATE={};CHALLENGES={};OTP_TRIES={};COOLDOWN={};FIXTURE_TOKENS={};FIXTURE_TOKEN_ISSUES={}
 class PgCompat:
  def __init__(self, conn): self.conn=conn
@@ -35,7 +37,7 @@ def init():
   sql=(Path(__file__).parent/'migrations'/'001_initial_postgres.sql').read_text(encoding='utf-8')
   with db() as c:c.executescript(sql)
  else:
-  with db() as c:c.executescript('''CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,phone_hash TEXT UNIQUE,phone_enc BLOB,created INT,password_hash TEXT,pin_hash TEXT);CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,user_id TEXT,device TEXT,created INT,expires INT,revoked INT DEFAULT 0);CREATE TABLE IF NOT EXISTS profiles(id TEXT PRIMARY KEY,owner_id TEXT,member_id TEXT,consent INT,birth_enc BLOB,created INT,deleted INT DEFAULT 0);CREATE TABLE IF NOT EXISTS family(id TEXT PRIMARY KEY,owner_id TEXT,invite_phone_hash TEXT,role TEXT,consent INT DEFAULT 0,member_id TEXT,created INT,revoked INT DEFAULT 0);CREATE TABLE IF NOT EXISTS reports(id TEXT PRIMARY KEY,profile_id TEXT,owner_id TEXT,order_id TEXT,free INT,status TEXT,path TEXT,created INT,object_key TEXT,sha256 TEXT,size_bytes INT);CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY,user_id TEXT,report_id TEXT,tier TEXT,amount INT,currency TEXT,status TEXT,created INT,refunded INT DEFAULT 0,provider_order_id TEXT UNIQUE,provider_payment_id TEXT UNIQUE,provider_status TEXT);CREATE TABLE IF NOT EXISTS webhook_events(id TEXT PRIMARY KEY,body_hash TEXT,state TEXT,created INT);CREATE TABLE IF NOT EXISTS audit(id TEXT PRIMARY KEY,actor TEXT,action TEXT,target TEXT,result TEXT,created INT);CREATE TABLE IF NOT EXISTS whatsapp_delivery_manifest(id TEXT PRIMARY KEY,owner_id TEXT,report_id TEXT,consent INT,status TEXT,external_send INT DEFAULT 0,created INT,opted_out INT DEFAULT 0);''')
+  with db() as c:c.executescript('''CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,phone_hash TEXT UNIQUE,phone_enc BLOB,created INT,password_hash TEXT,pin_hash TEXT);CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,user_id TEXT,device TEXT,created INT,expires INT,revoked INT DEFAULT 0);CREATE TABLE IF NOT EXISTS profiles(id TEXT PRIMARY KEY,owner_id TEXT,member_id TEXT,consent INT,birth_enc BLOB,created INT,deleted INT DEFAULT 0);CREATE TABLE IF NOT EXISTS family(id TEXT PRIMARY KEY,owner_id TEXT,invite_phone_hash TEXT,role TEXT,consent INT DEFAULT 0,member_id TEXT,created INT,revoked INT DEFAULT 0);CREATE TABLE IF NOT EXISTS reports(id TEXT PRIMARY KEY,profile_id TEXT,owner_id TEXT,order_id TEXT,free INT,status TEXT,path TEXT,created INT,object_key TEXT,sha256 TEXT,size_bytes INT);CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY,user_id TEXT,report_id TEXT,tier TEXT,amount INT,currency TEXT,status TEXT,created INT,refunded INT DEFAULT 0,provider_order_id TEXT UNIQUE,provider_payment_id TEXT UNIQUE,provider_status TEXT);CREATE TABLE IF NOT EXISTS webhook_events(id TEXT PRIMARY KEY,body_hash TEXT,state TEXT,created INT);CREATE TABLE IF NOT EXISTS audit(id TEXT PRIMARY KEY,actor TEXT,action TEXT,target TEXT,result TEXT,created INT);CREATE TABLE IF NOT EXISTS email_delivery(id TEXT PRIMARY KEY,owner_id TEXT,report_id TEXT,email_hash TEXT,status TEXT,attempts INT DEFAULT 0,last_error TEXT,provider_id TEXT,created INT,updated INT,consent INT DEFAULT 1,recipient_enc BLOB,UNIQUE(id));CREATE TABLE IF NOT EXISTS whatsapp_delivery_manifest(id TEXT PRIMARY KEY,owner_id TEXT,report_id TEXT,consent INT,status TEXT,external_send INT DEFAULT 0,created INT,opted_out INT DEFAULT 0);''')
 init()
 if not DATABASE_URL:
  with db() as _c:
@@ -356,6 +358,87 @@ def audit_view():
 @auth
 def bot():
  q=str((request.get_json(silent=True) or {}).get('message','')).lower();answers={'price':'Free mini, Ã¢â€šÂ¹149 Mini, Ã¢â€šÂ¹799 Personalised. Flat prices; test checkout only.','refund':'Refund terms are shown before checkout; test refund revokes report entitlement.','catalogue':'Traditional terms are belief-based reflection. No cure or guaranteed money/outcome claims.','intake':'I guide birth date/time and birth city/country. Consent is required; no street address needed.','payment':'Paid PDFs require server verified entitlement; browser callbacks cannot unlock them.','report':'Report generation is blocked until city coordinates, chart validation and cited source coverage are verified.'};k=next((x for x in answers if x in q),None);return jsonify(answer=answers.get(k,'I can explain intake, prices, privacy and source catalogue. I will not invent doctrine; personal interpretation needs verified sources and human review.'),guardrail='No medical/financial advice, guaranteed outcomes or invented doctrine',human_escalation='Support referral',mode='local rule-based test bot')
+# Email-first PDF delivery. Provider sends are disabled until verified opt-in + provider config + live gate.
+@app.post('/api/reports/<rid>/email-delivery')
+@auth
+def email_delivery(rid):
+ v=request.get_json(silent=True) or {};r=report_access(g.uid,rid)
+ if not r or (not r['free'] and r['status']!='paid'):return jsonify(error='Owned entitled report required'),403
+ addr=str(v.get('email','')).strip().lower()
+ if not re.fullmatch(r"[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",addr) or v.get('email_optin') is not True:return jsonify(error='Valid email and explicit email delivery consent required'),400
+ if not TEST_MODE and os.getenv('LKL_ENABLE_EMAIL_DELIVERY','0')!='1':return jsonify(error='Email delivery disabled pending production approval'),503
+ delivery=str(uuid.uuid4());status='queued_test' if TEST_MODE else 'queued'
+ with db() as c:
+  c.execute("INSERT INTO email_delivery(id,owner_id,report_id,email_hash,status,attempts,created,updated,recipient_enc) VALUES(?,?,?,?,?,?,?,?,?)",(delivery,g.uid,rid,hashlib.sha256(addr.encode()).hexdigest(),status,0,int(time.time()),int(time.time()),FERNET.encrypt(addr.encode())))
+ audit(g.uid,'email_delivery_request',delivery,'explicit-optin-queued-no-secret-or-address-in-audit')
+ return jsonify(ok=True,delivery_id=delivery,status=status,channel='email',external_send=False if TEST_MODE else 'provider_not_connected',report_download='/api/reports/'+rid+'/signed-link',consent_recorded=True),202
+
+@app.post('/api/email/provider-send-test')
+def email_provider_send_test():
+ if not TEST_MODE:return jsonify(error='Test-only provider probe disabled'),403
+ # No send: verify configuration presence without exposing sender/API key values.
+ provider=os.getenv('LKL_EMAIL_PROVIDER','')
+ key=os.getenv('LKL_EMAIL_API_KEY','')
+ return jsonify(provider_configured=provider in ('resend','postmark','ses'),credential_present=bool(key),sender_configured=bool(os.getenv('LKL_EMAIL_FROM','')),external_send=False,mode='test'),200
+
+@app.post('/api/email/provider-dispatch')
+@auth
+def email_provider_dispatch():
+ v=request.get_json(silent=True) or {};did=str(v.get('delivery_id',''))
+ with db() as c:
+  d=c.execute('SELECT * FROM email_delivery WHERE id=? AND owner_id=?',(did,g.uid)).fetchone()
+ if not d:return jsonify(error='Delivery not found'),404
+ if d['status'] not in ('queued','queued_test','retry') or d['attempts']>=5:return jsonify(error='Delivery not retryable'),409
+ if TEST_MODE:return jsonify(ok=True,status='test_dispatch_accepted',external_send=False,attempt=d['attempts']+1),202
+ if os.getenv('LKL_ENABLE_EMAIL_DELIVERY')!='1' or os.getenv('LKL_EMAIL_PROVIDER')!='resend' or not os.getenv('LKL_EMAIL_API_KEY') or not os.getenv('LKL_EMAIL_FROM'):return jsonify(error='Email provider not configured or disabled'),503
+ # Live provider dispatch: address is encrypted at rest, only transiently decrypted for this send.
+ from itsdangerous import URLSafeTimedSerializer
+ from email_provider import send
+ try:
+  with db() as c:
+   c.execute('UPDATE email_delivery SET attempts=attempts+1,updated=? WHERE id=?',(int(time.time()),did))
+   d=c.execute('SELECT * FROM email_delivery WHERE id=? AND owner_id=?',(did,g.uid)).fetchone()
+  r=report_access(g.uid,d['report_id'])
+  if not r or (not r['free'] and r['status']!='paid'):return jsonify(error='Report entitlement revoked; no email sent'),403
+  with db() as c:
+   enc_addr=c.execute('SELECT recipient_enc FROM email_delivery WHERE id=?',(did,)).fetchone()['recipient_enc']
+  addr=FERNET.decrypt(enc_addr).decode()
+  token=URLSafeTimedSerializer(app.secret_key,salt='lkl-private-report-v1').dumps({'report':d['report_id'],'user':g.uid})
+  base=os.getenv('LKL_PUBLIC_BASE_URL','').rstrip('/')
+  if not base.startswith('https://'):raise RuntimeError('HTTPS public base URL required')
+  link=base+'/api/private-report/'+d['report_id']+'?token='+token
+  msgid=send(addr,'Your Lal Kitab Lens report',f'<p>Your requested report is ready.</p><p><a href="{link}">Download your private PDF report</a></p><p>Link expires in 15 minutes. Sign in again to request a new one.</p>',f'Your report is ready: {link} (link expires in 15 minutes)')
+  with db() as c:c.execute('UPDATE email_delivery SET status=?,provider_id=?,last_error=NULL,updated=? WHERE id=?',('sent',msgid,int(time.time()),did))
+  audit(g.uid,'email_provider_send',did,'provider-accepted;no-birth-data-in-message')
+  return jsonify(ok=True,status='sent',provider_message_id=msgid,attempt=d['attempts']+1),202
+ except Exception as e:
+  with db() as c:
+   row=c.execute('SELECT attempts FROM email_delivery WHERE id=?',(did,)).fetchone();attempts=row['attempts'] if row else 0
+   retry=attempts<5 and ('HTTP 429' in str(e) or 'HTTP 5' in str(e) or 'timed out' in str(e).lower() or 'urlopen' in str(e).lower())
+   c.execute('UPDATE email_delivery SET status=?,last_error=?,updated=? WHERE id=?',('retry' if retry else 'failed',str(e)[:300],int(time.time()),did))
+  audit(g.uid,'email_provider_error',did,'retryable' if retry else 'failed-redacted')
+  return jsonify(error='Provider send failed',status='retry' if retry else 'failed',attempt=attempts),502
+
+@app.post('/api/email/provider-events')
+def email_provider_events():
+ if TEST_MODE and os.getenv('LKL_TEST_WEBHOOK_EVENTS','0')!='1':return jsonify(ok=True,test_only=True,external_send=False),200
+ from provider_webhooks import verify_resend,RESEND_STATE
+ raw=request.get_data(cache=True);ok,eid=verify_resend(raw,request.headers,os.getenv('LKL_EMAIL_WEBHOOK_SECRET',''))
+ if not ok:return jsonify(error='Invalid or stale Resend webhook signature'),401
+ try:v=json.loads(raw);event=v.get('type','');data=v.get('data') or {};provider_id=str(data.get('email_id') or data.get('id') or '')
+ except Exception:return jsonify(error='Invalid event body'),400
+ state=RESEND_STATE.get(event)
+ if not state or not provider_id:return jsonify(error='Unsupported event or missing email id'),400
+ with db() as c:
+  if c.execute('SELECT id FROM webhook_events WHERE id=?',(eid,)).fetchone():return jsonify(ok=True,duplicate=True),200
+  d=c.execute('SELECT id,attempts,status FROM email_delivery WHERE provider_id=?',(provider_id,)).fetchone()
+  if not d:return jsonify(error='Provider message not mapped'),404
+  next_state='retry' if state=='retry' and d['attempts']<5 else ('failed' if state=='retry' else state)
+  c.execute('UPDATE email_delivery SET status=?,last_error=?,updated=? WHERE id=?',(next_state,'provider_'+event,int(time.time()),d['id']))
+  c.execute('INSERT INTO webhook_events VALUES(?,?,?,?)',(eid,hashlib.sha256(raw).hexdigest(),event,int(time.time())))
+ audit(None,'resend_webhook_'+event,d['id'],'verified-idempotent-state-update')
+ return jsonify(ok=True,event=event,status=next_state),200
+
 @app.post('/api/whatsapp/manifest')
 @auth
 def wa():
@@ -535,3 +618,60 @@ def protected_sales_export():
 if __name__=='__main__':app.run(host='127.0.0.1',port=int(os.getenv('LKL_PORT','5057')),debug=False)
 
 
+
+# Production Razorpay integration: explicitly disabled until owner enables it in Railway.
+def _razorpay_live_ready():
+ return os.getenv('LKL_ENABLE_LIVE_PAYMENTS','0')=='1' and os.getenv('RAZORPAY_KEY_ID','').startswith('rzp_live_') and bool(os.getenv('RAZORPAY_KEY_SECRET')) and bool(os.getenv('RAZORPAY_WEBHOOK_SECRET'))
+
+@app.post('/api/payments/razorpay/live-order')
+@auth
+def razorpay_live_order():
+ if not _razorpay_live_ready():return jsonify(error='Live payments fail-closed; feature flag and live credentials required'),503
+ v=request.get_json(silent=True) or {};tier=str(v.get('tier',''));rid=str(v.get('report_id',''));r=report_access(g.uid,rid)
+ if tier not in ('mini','personal') or not r or r['status']!='ready' or r['free']:return jsonify(error='Owned reviewed paid report and valid tier required'),403
+ oid=str(uuid.uuid4());amt=CATALOG[tier]
+ with db() as c:c.execute('INSERT INTO orders(id,user_id,report_id,tier,amount,currency,status,created,refunded) VALUES(?,?,?,?,?,?,?,?,0)',(oid,g.uid,rid,tier,amt,'INR','provider_pending',int(time.time())))
+ st,provider=_razorpay_request('POST','orders',{'amount':amt,'currency':'INR','receipt':oid,'notes':{'internal_order_id':oid,'report_id':rid,'tier':tier}})
+ if st not in (200,201) or not provider.get('id'):
+  with db() as c:c.execute('UPDATE orders SET status=?,provider_status=? WHERE id=?',('provider_failed','create_failed',oid))
+  return jsonify(error='Provider order creation failed'),502
+ with db() as c:c.execute('UPDATE orders SET provider_order_id=?,provider_status=?,status=? WHERE id=?',(provider['id'],provider.get('status','created'),'created',oid))
+ return jsonify(internal_order_id=oid,razorpay_order_id=provider['id'],amount=amt,currency='INR',key_id=os.getenv('RAZORPAY_KEY_ID'),checkout='Razorpay Checkout.js; use returned order_id/key_id'),201
+
+@app.post('/api/payments/razorpay/live-verify')
+@auth
+def razorpay_live_verify():
+ if not _razorpay_live_ready():return jsonify(error='Live payments fail-closed'),503
+ v=request.get_json(silent=True) or {};oid=str(v.get('internal_order_id',''));po=str(v.get('razorpay_order_id',''));pp=str(v.get('razorpay_payment_id',''));sig=str(v.get('razorpay_signature',''))
+ with db() as c:o=c.execute('SELECT * FROM orders WHERE id=? AND user_id=?',(oid,g.uid)).fetchone()
+ if not o or po!=o['provider_order_id'] or not pp:return jsonify(error='Order ownership/provider mapping mismatch'),403
+ expected=hmac.new(os.getenv('RAZORPAY_KEY_SECRET','').encode(),(po+'|'+pp).encode(),hashlib.sha256).hexdigest()
+ if not hmac.compare_digest(expected,sig):return jsonify(error='Invalid Checkout signature'),401
+ st,payment=_razorpay_request('GET','payments/'+pp)
+ if st!=200 or payment.get('order_id')!=po or payment.get('amount')!=o['amount'] or payment.get('currency')!='INR' or payment.get('status')!='captured':return jsonify(error='Provider capture/amount/currency verification failed; no entitlement'),409
+ with db() as c:c.execute('UPDATE orders SET status=?,provider_payment_id=?,provider_status=? WHERE id=?',('paid',pp,'captured',oid));c.execute('UPDATE reports SET status=?,order_id=? WHERE id=?',('paid',oid,o['report_id']))
+ audit(g.uid,'razorpay_live_paid',oid,'provider-fetch-verified');return jsonify(ok=True,entitlement='paid',report_id=o['report_id']),200
+
+@app.post('/api/payments/razorpay/live-webhook')
+def razorpay_live_webhook():
+ if not _razorpay_live_ready():return jsonify(error='Live payments fail-closed'),503
+ from provider_webhooks import verify_razorpay
+ raw=request.get_data(cache=True);sig=request.headers.get('X-Razorpay-Signature','')
+ if not verify_razorpay(raw,sig,os.getenv('RAZORPAY_WEBHOOK_SECRET','')):return jsonify(error='Invalid webhook signature'),401
+ try:v=json.loads(raw);eid=str(v.get('id',''));event=str(v.get('event',''));pay=((v.get('payload') or {}).get('payment') or {}).get('entity') or {};refund=((v.get('payload') or {}).get('refund') or {}).get('entity') or {}
+ except Exception:return jsonify(error='Invalid event body'),400
+ if not eid or event not in ('payment.captured','payment.failed','refund.processed'):return jsonify(error='Unsupported event'),400
+ po=str(pay.get('order_id') or '');pp=str(pay.get('id') or '')
+ with db() as c:
+  if c.execute('SELECT id FROM webhook_events WHERE id=?',(eid,)).fetchone():return jsonify(ok=True,duplicate=True),200
+  o=c.execute('SELECT * FROM orders WHERE provider_order_id=?',(po,)).fetchone() if po else None
+  if event=='refund.processed':
+   pp=str(refund.get('payment_id') or '');o=c.execute('SELECT * FROM orders WHERE provider_payment_id=?',(pp,)).fetchone()
+  if not o:return jsonify(error='Provider order/payment unmapped'),404
+  if event=='payment.captured':
+   if pay.get('amount')!=o['amount'] or pay.get('currency')!='INR' or pay.get('status')!='captured':return jsonify(error='Payment amount/state mismatch'),409
+   c.execute('UPDATE orders SET status=?,provider_payment_id=?,provider_status=? WHERE id=?',('paid',pp,'captured',o['id']));c.execute('UPDATE reports SET status=?,order_id=? WHERE id=?',('paid',o['id'],o['report_id']))
+  elif event=='payment.failed':c.execute('UPDATE orders SET status=?,provider_status=? WHERE id=?',('failed',pay.get('status','failed'),o['id']))
+  else:c.execute('UPDATE orders SET status=?,refunded=1,provider_status=? WHERE id=?',('refunded','refund.processed',o['id']));c.execute('UPDATE reports SET status=? WHERE id=?',('revoked',o['report_id']))
+  c.execute('INSERT INTO webhook_events VALUES(?,?,?,?)',(eid,hashlib.sha256(raw).hexdigest(),event,int(time.time())))
+ audit(o['user_id'],'razorpay_live_webhook_'+event,o['id'],'signature-verified-idempotent');return jsonify(ok=True,event=event),200

@@ -20,3 +20,6 @@ CREATE INDEX IF NOT EXISTS audit_actor_created_idx ON audit(actor, created DESC)
 CREATE TABLE IF NOT EXISTS whatsapp_delivery_manifest (id TEXT PRIMARY KEY, owner_id TEXT NOT NULL REFERENCES users(id), report_id TEXT NOT NULL REFERENCES reports(id), consent SMALLINT NOT NULL, status TEXT NOT NULL, external_send SMALLINT NOT NULL DEFAULT 0, created BIGINT NOT NULL, opted_out SMALLINT NOT NULL DEFAULT 0);
 INSERT INTO schema_migrations(version, applied_at) VALUES ('001_initial_postgres', EXTRACT(EPOCH FROM NOW())::BIGINT) ON CONFLICT (version) DO NOTHING;
 
+
+CREATE TABLE IF NOT EXISTS email_delivery(id TEXT PRIMARY KEY,owner_id TEXT,report_id TEXT,email_hash TEXT,status TEXT,attempts INT DEFAULT 0,last_error TEXT,provider_id TEXT,created INT,updated INT,consent INT DEFAULT 1,recipient_enc BYTEA,UNIQUE(id));
+ALTER TABLE email_delivery ADD COLUMN IF NOT EXISTS recipient_enc BYTEA;
