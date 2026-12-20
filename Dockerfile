@@ -9,6 +9,4 @@ COPY rules_db.json /app/rules_db.json
 COPY de440s.bsp /app/de440s.bsp
 RUN mkdir -p /app/website
 COPY website/razorpay-test-checkout.html /app/website/razorpay-test-checkout.html
-USER appuser
-EXPOSE 8080
-CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-8080} --workers 1 --timeout 120 --worker-tmp-dir /dev/shm app:app"]
+EXPOSE 8080`r`nCMD ["sh", "-c", "chown -R appuser:appuser /data && exec su -s /bin/sh appuser -c 'gunicorn --bind 0.0.0.0:${PORT:-8080} --workers 1 --timeout 120 --worker-tmp-dir /dev/shm app:app'"]
