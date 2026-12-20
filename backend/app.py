@@ -43,8 +43,7 @@ if not DATABASE_URL:
    if _name not in _report_cols:_c.execute(f'ALTER TABLE reports ADD COLUMN {_name} {_typ}')
 @app.get('/')
 def root():
- if TEST_MODE:return send_file(ROOT/'website'/'razorpay-test-checkout.html')
- return jsonify(service='Lal Kitab Lens local backend',status='ok'),200
+ return jsonify(service='Lal Kitab Lens backend',status='ok',test_mode=TEST_MODE,health='/api/health'),200
 @app.post('/api/test-fixture/token')
 def test_fixture_token():
  if not TEST_MODE or request.remote_addr not in ('127.0.0.1','::1'):return jsonify(error='Local test token issuer disabled'),403
