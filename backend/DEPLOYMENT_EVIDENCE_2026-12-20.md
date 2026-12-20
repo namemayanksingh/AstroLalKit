@@ -16,7 +16,7 @@
 | Mobile hosted browser E2E | Vercel preview + Railway test API at 360px and 390px: simulated OTP/session, owner profile, encrypted intake, Skyfield mini, full report, staged paid HMAC webhook, private PDF, WhatsApp manifest, refund revoke/402 | PASS; `website/mobile_hosted_e2e.py` |
 | Vercel preview | public preview `https://website-c5i6g92rl-namemayanksingh-2334.vercel.app`; `/account-demo.html` included; preview deployment only | READY |
 | CORS | Railway staging allowlist updated for current preview origin; redeploy health 200 | PASS |
-| Railway memory | CLI metric window: current ~99 MB, max ~211 MB, average ~34 MB, configured limit 1024 MB | Observed under 1GB; 512MB constrained run not yet performed |
+| Railway memory | CLI metric window after full E2E: current ~161 MB, max ~306 MB, average ~58 MB, configured limit 1024 MB | Observed under 1GB; 512MB constrained run not yet performed |
 | Health request timing | post-deploy first 679ms, warm 314/272/260/273ms; service does not sleep, so true cold-start/sleep-wake not measured | Partial |
 | Sales monitor schedule | Windows Task Scheduler `LalKitabLensSalesMonitor-TestDaily`, daily 07:30 IST, fetch + refresh script; fail-closed missing token check verified | Scheduled; token needed to fetch |
 | Local backend tests | `pytest backend -q` | 13 passed |
