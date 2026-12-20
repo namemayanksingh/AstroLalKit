@@ -14,6 +14,8 @@ def put_pdf(local_path, report_id):
     if enabled():
         bucket=os.environ['LKL_PDF_BUCKET'];client().put_object(Bucket=bucket,Key=key,Body=data,ContentType='application/pdf',ServerSideEncryption='AES256',Metadata={'sha256':digest,'report-id':report_id})
         return f's3://{bucket}/{key}',key,digest,len(data)
+    if os.getenv('LKL_PDF_STORAGE_PROVIDER','local').lower() == 'volume':
+        root=Path(os.getenv('LKL_DATA_DIR','/data')).resolve(); dest=root/'reports'/f'{report_id}-{digest}.pdf'; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(data); return str(dest),None,digest,len(data)
     return str(p.resolve()),None,digest,len(data)
 
 def read_pdf(stored_path):

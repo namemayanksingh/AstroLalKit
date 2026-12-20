@@ -390,7 +390,7 @@ def email_provider_dispatch():
  if not d:return jsonify(error='Delivery not found'),404
  if d['status'] not in ('queued','queued_test','retry') or d['attempts']>=5:return jsonify(error='Delivery not retryable'),409
  if TEST_MODE:return jsonify(ok=True,status='test_dispatch_accepted',external_send=False,attempt=d['attempts']+1),202
- if os.getenv('LKL_ENABLE_EMAIL_DELIVERY')!='1' or os.getenv('LKL_EMAIL_PROVIDER')!='resend' or not os.getenv('LKL_EMAIL_API_KEY') or not os.getenv('LKL_EMAIL_FROM'):return jsonify(error='Email provider not configured or disabled'),503
+ if os.getenv('LKL_ENABLE_EMAIL_DELIVERY')!='1' or os.getenv('LKL_EMAIL_PROVIDER','resend').lower() not in ('resend','gmail_smtp') or (os.getenv('LKL_EMAIL_PROVIDER','resend').lower()=='resend' and (not os.getenv('LKL_EMAIL_API_KEY') or not os.getenv('LKL_EMAIL_FROM'))) or (os.getenv('LKL_EMAIL_PROVIDER','resend').lower()=='gmail_smtp' and (not os.getenv('LKL_GMAIL_USER') or not os.getenv('LKL_GMAIL_APP_PASSWORD'))):return jsonify(error='Email provider not configured or disabled'),503
  # Live provider dispatch: address is encrypted at rest, only transiently decrypted for this send.
  from itsdangerous import URLSafeTimedSerializer
  from email_provider import send
