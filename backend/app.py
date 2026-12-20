@@ -6,14 +6,41 @@ from functools import wraps
 from flask import Flask,request,jsonify,session,send_file,g
 from cryptography.fernet import Fernet
 from werkzeug.security import generate_password_hash
-ROOT=Path(__file__).resolve().parents[1];DATA=Path(os.getenv('LKL_DATA_DIR',str(ROOT/'backend_private'))).resolve();REPORTS=DATA/'reports';DB=DATA/'lkl.sqlite3';DATA.mkdir(parents=True,exist_ok=True);REPORTS.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];DATA=Path(os.getenv('LKL_DATA_DIR',str(ROOT/'backend_private'))).resolve();REPORTS=DATA/'reports';DB=DATA/'lkl.sqlite3';DATABASE_URL=os.getenv('DATABASE_URL','');DATA.mkdir(parents=True,exist_ok=True);REPORTS.mkdir(parents=True,exist_ok=True)
 app=Flask(__name__);app.secret_key=os.getenv('LKL_SESSION_SECRET') or secrets.token_hex(32);app.config.update(SESSION_COOKIE_HTTPONLY=True,SESSION_COOKIE_SECURE=os.getenv('LKL_COOKIE_SECURE','0')=='1',SESSION_COOKIE_SAMESITE='None' if os.getenv('LKL_TEST_MODE','0')=='1' else 'Lax',PERMANENT_SESSION_LIFETIME=timedelta(days=7),MAX_CONTENT_LENGTH=64*1024)
 KEY_FILE=DATA/'local_fernet.key';DATA_KEY=os.getenv('LKL_DATA_KEY').encode() if os.getenv('LKL_DATA_KEY') else (KEY_FILE.read_bytes() if KEY_FILE.exists() else Fernet.generate_key());KEY_FILE.write_bytes(DATA_KEY) if not KEY_FILE.exists() else None;os.chmod(KEY_FILE,0o600);FERNET=Fernet(DATA_KEY);TEST_MODE=os.getenv('LKL_TEST_MODE','0')=='1';CATALOG={'mini':14900,'personal':79900,'Mini':14900,'Personalised':79900};RATE={};CHALLENGES={};OTP_TRIES={};COOLDOWN={};FIXTURE_TOKENS={};FIXTURE_TOKEN_ISSUES={}
+class PgCompat:
+ def __init__(self, conn): self.conn=conn
+ def __enter__(self): return self
+ def __exit__(self, typ, value, tb):
+  if typ: self.conn.rollback()
+  else: self.conn.commit()
+  self.conn.close()
+ def execute(self, sql, params=()):
+  sql=sql.replace('INSERT OR IGNORE INTO','INSERT INTO')
+  if sql.lstrip().upper().startswith('INSERT INTO') and 'ON CONFLICT' not in sql.upper(): sql=sql.rstrip().rstrip(';')+' ON CONFLICT DO NOTHING'
+  return self.conn.execute(sql.replace('?','%s'),params)
+ def executescript(self, sql):
+  for statement in sql.split(';'):
+   if statement.strip(): self.execute(statement)
 def db():
+ if DATABASE_URL:
+  import psycopg
+  from psycopg.rows import dict_row
+  return PgCompat(psycopg.connect(DATABASE_URL,connect_timeout=10,row_factory=dict_row))
  c=sqlite3.connect(DB,timeout=15);c.row_factory=sqlite3.Row;c.execute('PRAGMA foreign_keys=ON');return c
 def init():
- with db() as c:c.executescript('''CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,phone_hash TEXT UNIQUE,phone_enc BLOB,created INT,password_hash TEXT,pin_hash TEXT);CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,user_id TEXT,device TEXT,created INT,expires INT,revoked INT DEFAULT 0);CREATE TABLE IF NOT EXISTS profiles(id TEXT PRIMARY KEY,owner_id TEXT,member_id TEXT,consent INT,birth_enc BLOB,created INT,deleted INT DEFAULT 0);CREATE TABLE IF NOT EXISTS family(id TEXT PRIMARY KEY,owner_id TEXT,invite_phone_hash TEXT,role TEXT,consent INT DEFAULT 0,member_id TEXT,created INT,revoked INT DEFAULT 0);CREATE TABLE IF NOT EXISTS reports(id TEXT PRIMARY KEY,profile_id TEXT,owner_id TEXT,order_id TEXT,free INT,status TEXT,path TEXT,created INT);CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY,user_id TEXT,report_id TEXT,tier TEXT,amount INT,currency TEXT,status TEXT,created INT,refunded INT DEFAULT 0);CREATE TABLE IF NOT EXISTS webhook_events(id TEXT PRIMARY KEY,body_hash TEXT,state TEXT,created INT);CREATE TABLE IF NOT EXISTS audit(id TEXT PRIMARY KEY,actor TEXT,action TEXT,target TEXT,result TEXT,created INT);''')
+ if DATABASE_URL:
+  sql=(Path(__file__).parent/'migrations'/'001_initial_postgres.sql').read_text(encoding='utf-8')
+  with db() as c:c.executescript(sql)
+ else:
+  with db() as c:c.executescript('''CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,phone_hash TEXT UNIQUE,phone_enc BLOB,created INT,password_hash TEXT,pin_hash TEXT);CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,user_id TEXT,device TEXT,created INT,expires INT,revoked INT DEFAULT 0);CREATE TABLE IF NOT EXISTS profiles(id TEXT PRIMARY KEY,owner_id TEXT,member_id TEXT,consent INT,birth_enc BLOB,created INT,deleted INT DEFAULT 0);CREATE TABLE IF NOT EXISTS family(id TEXT PRIMARY KEY,owner_id TEXT,invite_phone_hash TEXT,role TEXT,consent INT DEFAULT 0,member_id TEXT,created INT,revoked INT DEFAULT 0);CREATE TABLE IF NOT EXISTS reports(id TEXT PRIMARY KEY,profile_id TEXT,owner_id TEXT,order_id TEXT,free INT,status TEXT,path TEXT,created INT,object_key TEXT,sha256 TEXT,size_bytes INT);CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY,user_id TEXT,report_id TEXT,tier TEXT,amount INT,currency TEXT,status TEXT,created INT,refunded INT DEFAULT 0,provider_order_id TEXT UNIQUE,provider_payment_id TEXT UNIQUE,provider_status TEXT);CREATE TABLE IF NOT EXISTS webhook_events(id TEXT PRIMARY KEY,body_hash TEXT,state TEXT,created INT);CREATE TABLE IF NOT EXISTS audit(id TEXT PRIMARY KEY,actor TEXT,action TEXT,target TEXT,result TEXT,created INT);CREATE TABLE IF NOT EXISTS whatsapp_delivery_manifest(id TEXT PRIMARY KEY,owner_id TEXT,report_id TEXT,consent INT,status TEXT,external_send INT DEFAULT 0,created INT,opted_out INT DEFAULT 0);''')
 init()
+if not DATABASE_URL:
+ with db() as _c:
+  _report_cols={x[1] for x in _c.execute('PRAGMA table_info(reports)').fetchall()}
+  for _name,_typ in [('object_key','TEXT'),('sha256','TEXT'),('size_bytes','INT')]:
+   if _name not in _report_cols:_c.execute(f'ALTER TABLE reports ADD COLUMN {_name} {_typ}')
 @app.get('/')
 def root():
  if TEST_MODE:return send_file(ROOT/'website'/'razorpay-test-checkout.html')
@@ -286,18 +313,20 @@ def private_link_download(rid):
  with db() as c:r=c.execute('SELECT * FROM reports WHERE id=?',(rid,)).fetchone()
  if not r or data.get('user') not in (r['owner_id'],):return jsonify(error='Report ownership denied'),403
  if not r['free'] and r['status']!='paid':return jsonify(error='Entitlement revoked or unpaid'),402
- path=Path(r['path']).resolve()
- if REPORTS not in path.parents or not path.is_file():return jsonify(error='Private artifact unavailable'),404
- return send_file(path,as_attachment=True,download_name='Lal-Kitab-Lens-Report.pdf',mimetype='application/pdf')
+ from private_storage import read_pdf
+ artifact=read_pdf(r['path']) if r['path'] else None
+ if artifact is None:return jsonify(error='Private artifact unavailable'),404
+ return send_file(artifact,as_attachment=True,download_name='Lal-Kitab-Lens-Report.pdf',mimetype='application/pdf')
 @app.get('/api/reports/<rid>/download')
 @auth
 def download(rid):
  r=report_access(g.uid,rid)
  if not r:return jsonify(error='Report not found/unauthorized'),404
  if not r['free'] and r['status']!='paid':return jsonify(error='Payment entitlement required'),402
- p=Path(r['path']).resolve()
- if REPORTS not in p.parents or not p.is_file():return jsonify(error='Private report unavailable'),404
- return send_file(p,as_attachment=True,download_name='Lal-Kitab-Lens-Report.pdf',mimetype='application/pdf')
+ from private_storage import read_pdf
+ artifact=read_pdf(r['path']) if r['path'] else None
+ if artifact is None:return jsonify(error='Private report unavailable'),404
+ return send_file(artifact,as_attachment=True,download_name='Lal-Kitab-Lens-Report.pdf',mimetype='application/pdf')
 @app.post('/api/profiles/<pid>/delete')
 @auth
 def delete_profile(pid):
@@ -333,10 +362,15 @@ def wa():
  v=request.get_json(silent=True) or {};r=report_access(g.uid,str(v.get('report_id','')))
  if not r or r['status']!='paid':return jsonify(error='Paid owned report required'),403
  if v.get('whatsapp_optin') is not True:return jsonify(error='Explicit WhatsApp opt-in required'),400
- return jsonify(manifest={'delivery_id':str(uuid.uuid4()),'report_id':r['id'],'template':'lkl_report_ready_v1','status':'SIMULATED_QUEUED','consent':True,'external_send':False,'signed_link':'not generated; private link signer not production configured','opt_out':'/api/whatsapp/opt-out'})
+ delivery_id=str(uuid.uuid4())
+ with db() as c:c.execute('INSERT INTO whatsapp_delivery_manifest(id,owner_id,report_id,consent,status,external_send,created,opted_out) VALUES(?,?,?,?,?,?,?,0)',(delivery_id,g.uid,r['id'],1,'SIMULATED_QUEUED',0,int(time.time())))
+ audit(g.uid,'whatsapp_manifest',delivery_id,'explicit-optin-simulated-no-external-send')
+ return jsonify(manifest={'delivery_id':delivery_id,'report_id':r['id'],'template':'lkl_report_ready_v1','status':'SIMULATED_QUEUED','consent':True,'external_send':False,'signed_link':'server-authorized report endpoint only; no direct object URL','opt_out':'/api/whatsapp/opt-out'})
 @app.post('/api/whatsapp/opt-out')
 @auth
-def wa_out():audit(g.uid,'whatsapp_optout',g.uid,'recorded');return jsonify(ok=True,external_send=False)
+def wa_out():
+ with db() as c:c.execute('UPDATE whatsapp_delivery_manifest SET opted_out=1,status=\'OPTED_OUT\' WHERE owner_id=?',(g.uid,))
+ audit(g.uid,'whatsapp_optout',g.uid,'manifest-optout-recorded');return jsonify(ok=True,external_send=False)
 @app.errorhandler(413)
 def large(e):return jsonify(error='Request too large'),413
 # Razorpay TEST gateway integration (provider-backed test mode only)
@@ -349,10 +383,11 @@ def _load_local_env():
    k,v=line.split('=',1);k=k.strip();v=v.strip().strip('"').strip("'")
    if k and k not in os.environ: os.environ[k]=v
 _load_local_env()
-with db() as _c:
- _cols={x[1] for x in _c.execute('PRAGMA table_info(orders)').fetchall()}
- for _name,_typ in [('provider_order_id','TEXT'),('provider_payment_id','TEXT'),('provider_status','TEXT')]:
-  if _name not in _cols: _c.execute(f'ALTER TABLE orders ADD COLUMN {_name} {_typ}')
+if not DATABASE_URL:
+ with db() as _c:
+  _cols={x[1] for x in _c.execute('PRAGMA table_info(orders)').fetchall()}
+  for _name,_typ in [('provider_order_id','TEXT'),('provider_payment_id','TEXT'),('provider_status','TEXT')]:
+   if _name not in _cols: _c.execute(f'ALTER TABLE orders ADD COLUMN {_name} {_typ}')
 def _razorpay_ready():
  return bool(os.getenv('RAZORPAY_KEY_ID','').startswith('rzp_test_') and os.getenv('RAZORPAY_KEY_SECRET','') and os.getenv('RAZORPAY_WEBHOOK_SECRET',''))
 def _razorpay_request(method,path,payload=None):

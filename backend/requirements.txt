@@ -3,3 +3,5 @@ cryptography>=44,<47
 reportlab>=4,<6
 skyfield>=1.55,<2
 gunicorn>=23,<24
+psycopg[binary]>=3.2,<4
+boto3>=1.35,<2
