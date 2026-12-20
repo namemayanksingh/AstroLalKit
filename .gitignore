@@ -36,7 +36,6 @@ __pycache__/
 # Large ML/media/ephemeris artifacts (provide through managed storage or deployment setup)
 *.onnx
 *.bin
-*.bsp
 *.mp4
 *.wav
 *.zip
@@ -49,3 +48,9 @@ Thumbs.db
 
 # Vercel
 website/.vercel/
+
+# Sales monitor: no customer exports, live/test data, generated workbook or logs
+sales-monitor/exports/
+sales-monitor/logs/
+sales-monitor/sales_dashboard.xlsx
+
